@@ -1,0 +1,42 @@
+
+> react_repo@0.0.0 build /workspace/moon-crm
+> pnpm install --prefer-offline && rm -rf node_modules/.vite-temp && tsc -b && vite build
+
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 1.2s using pnpm v10.12.4
+src/pages/Deals.tsx(70,21): error TS2345: Argument of type '{ id: any; name: any; }[]' is not assignable to parameter of type 'SetStateAction<Property[]>'.
+  Type '{ id: any; name: any; }[]' is not assignable to type 'Property[]'.
+    Type '{ id: any; name: any; }' is missing the following properties from type 'Property': tenant_id, property_type, status, address_line1, and 15 more.
+src/pages/Deals.tsx(78,16): error TS2345: Argument of type '{ id: any; full_name: any; first_name: any; last_name: any; email: any; }[]' is not assignable to parameter of type 'SetStateAction<Lead[]>'.
+  Type '{ id: any; full_name: any; first_name: any; last_name: any; email: any; }[]' is not assignable to type 'Lead[]'.
+    Type '{ id: any; full_name: any; first_name: any; last_name: any; email: any; }' is missing the following properties from type 'Lead': tenant_id, status, source, score, and 4 more.
+src/pages/Deals.tsx(175,22): error TS2339: Property 'amount' does not exist on type 'Deal'.
+src/pages/Deals.tsx(176,22): error TS2339: Property 'status' does not exist on type 'Deal'.
+src/pages/Deals.tsx(177,26): error TS2339: Property 'start_date' does not exist on type 'Deal'.
+src/pages/Deals.tsx(178,24): error TS2339: Property 'end_date' does not exist on type 'Deal'.
+src/pages/Deals.tsx(179,30): error TS2339: Property 'deposit_amount' does not exist on type 'Deal'.
+src/pages/Deals.tsx(180,28): error TS2339: Property 'monthly_rent' does not exist on type 'Deal'.
+src/pages/Deals.tsx(181,21): error TS2339: Property 'terms' does not exist on type 'Deal'.
+src/pages/Deals.tsx(309,124): error TS2339: Property 'status' does not exist on type 'Deal'.
+src/pages/Deals.tsx(310,42): error TS2339: Property 'status' does not exist on type 'Deal'.
+src/pages/Deals.tsx(333,32): error TS2339: Property 'amount' does not exist on type 'Deal'.
+src/pages/Deals.tsx(336,23): error TS2339: Property 'monthly_rent' does not exist on type 'Deal'.
+src/pages/Deals.tsx(338,43): error TS2339: Property 'monthly_rent' does not exist on type 'Deal'.
+src/pages/Deals.tsx(342,23): error TS2339: Property 'deposit_amount' does not exist on type 'Deal'.
+src/pages/Deals.tsx(344,38): error TS2339: Property 'deposit_amount' does not exist on type 'Deal'.
+src/pages/Deals.tsx(348,23): error TS2339: Property 'start_date' does not exist on type 'Deal'.
+src/pages/Deals.tsx(348,42): error TS2339: Property 'end_date' does not exist on type 'Deal'.
+src/pages/Deals.tsx(352,38): error TS2339: Property 'start_date' does not exist on type 'Deal'.
+src/pages/Deals.tsx(352,96): error TS2339: Property 'end_date' does not exist on type 'Deal'.
+src/pages/Deals.tsx(359,25): error TS2339: Property 'status' does not exist on type 'Deal'.
+src/pages/Deals.tsx(381,25): error TS2339: Property 'status' does not exist on type 'Deal'.
+src/pages/Deals.tsx(426,28): error TS2339: Property 'full_name' does not exist on type 'Lead'.
+src/pages/Leads.tsx(153,25): error TS2339: Property 'full_name' does not exist on type 'Lead'.
+src/pages/Leads.tsx(160,35): error TS2339: Property 'preferred_move_date' does not exist on type 'Lead'.
+src/pages/Leads.tsx(303,77): error TS2339: Property 'full_name' does not exist on type 'Lead'.
+src/pages/Matching.tsx(153,28): error TS2339: Property 'full_name' does not exist on type 'Lead'.
+src/pages/Matching.tsx(179,28): error TS2339: Property 'full_name' does not exist on type 'Lead'.
+src/pages/Properties.tsx(150,27): error TS2339: Property 'address' does not exist on type 'Property'.
+ ELIFECYCLE  Command failed with exit code 2.

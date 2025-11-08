@@ -1,0 +1,154 @@
+{
+  "colors": {
+    "primary": {
+      "50": { "value": "#f3f1ff", "type": "color" },
+      "100": { "value": "#ebe5ff", "type": "color" },
+      "200": { "value": "#d9d0ff", "type": "color" },
+      "300": { "value": "#bea8ff", "type": "color" },
+      "400": { "value": "#9d77ff", "type": "color" },
+      "500": { "value": "#8b5cf6", "type": "color" },
+      "600": { "value": "#7c3aed", "type": "color" },
+      "700": { "value": "#6d28d9", "type": "color" },
+      "800": { "value": "#5b21b6", "type": "color" },
+      "900": { "value": "#4c1d95", "type": "color" }
+    },
+    "secondary": {
+      "50": { "value": "#f0fdfa", "type": "color" },
+      "100": { "value": "#ccfbf1", "type": "color" },
+      "200": { "value": "#99f6e4", "type": "color" },
+      "300": { "value": "#5eead4", "type": "color" },
+      "400": { "value": "#2dd4bf", "type": "color" },
+      "500": { "value": "#14b8a6", "type": "color" },
+      "600": { "value": "#0d9488", "type": "color" },
+      "700": { "value": "#0f766e", "type": "color" },
+      "800": { "value": "#115e59", "type": "color" },
+      "900": { "value": "#134e4a", "type": "color" }
+    },
+    "neutral": {
+      "50": { "value": "#fafaf9", "type": "color" },
+      "100": { "value": "#f5f5f4", "type": "color" },
+      "200": { "value": "#e7e5e4", "type": "color" },
+      "300": { "value": "#d6d3d1", "type": "color" },
+      "400": { "value": "#a8a29e", "type": "color" },
+      "500": { "value": "#78716c", "type": "color" },
+      "600": { "value": "#57534e", "type": "color" },
+      "700": { "value": "#44403c", "type": "color" },
+      "800": { "value": "#292524", "type": "color" },
+      "900": { "value": "#1c1917", "type": "color" }
+    },
+    "background": {
+      "primary": { "value": "#ffffff", "type": "color" },
+      "secondary": { "value": "#fafaf9", "type": "color" },
+      "elevated": { "value": "rgba(255, 255, 255, 0.8)", "type": "color" },
+      "glass": { "value": "rgba(255, 255, 255, 0.3)", "type": "color" }
+    },
+    "surface": {
+      "glass-light": { "value": "rgba(255, 255, 255, 0.15)", "type": "color" },
+      "glass-medium": { "value": "rgba(255, 255, 255, 0.25)", "type": "color" },
+      "glass-heavy": { "value": "rgba(255, 255, 255, 0.4)", "type": "color" },
+      "overlay": { "value": "rgba(0, 0, 0, 0.1)", "type": "color" }
+    },
+    "semantic": {
+      "success": { "value": "#10b981", "type": "color" },
+      "warning": { "value": "#f59e0b", "type": "color" },
+      "error": { "value": "#ef4444", "type": "color" },
+      "info": { "value": "#3b82f6", "type": "color" }
+    },
+    "role": {
+      "super-admin": { "value": "#7c3aed", "type": "color" },
+      "admin": { "value": "#8b5cf6", "type": "color" },
+      "agent": { "value": "#14b8a6", "type": "color" },
+      "owner": { "value": "#f59e0b", "type": "color" },
+      "tenant": { "value": "#3b82f6", "type": "color" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": { "value": ["Inter", "system-ui", "sans-serif"], "type": "fontFamily" },
+      "mono": { "value": ["JetBrains Mono", "Monaco", "monospace"], "type": "fontFamily" }
+    },
+    "fontSize": {
+      "xs": { "value": "0.75rem", "type": "dimension" },
+      "sm": { "value": "0.875rem", "type": "dimension" },
+      "base": { "value": "1rem", "type": "dimension" },
+      "lg": { "value": "1.125rem", "type": "dimension" },
+      "xl": { "value": "1.25rem", "type": "dimension" },
+      "2xl": { "value": "1.5rem", "type": "dimension" },
+      "3xl": { "value": "1.875rem", "type": "dimension" },
+      "4xl": { "value": "2.25rem", "type": "dimension" },
+      "5xl": { "value": "3rem", "type": "dimension" }
+    },
+    "fontWeight": {
+      "normal": { "value": "400", "type": "number" },
+      "medium": { "value": "500", "type": "number" },
+      "semibold": { "value": "600", "type": "number" },
+      "bold": { "value": "700", "type": "number" }
+    },
+    "lineHeight": {
+      "tight": { "value": "1.25", "type": "number" },
+      "normal": { "value": "1.5", "type": "number" },
+      "relaxed": { "value": "1.75", "type": "number" }
+    }
+  },
+  "spacing": {
+    "1": { "value": "0.25rem", "type": "dimension" },
+    "2": { "value": "0.5rem", "type": "dimension" },
+    "3": { "value": "0.75rem", "type": "dimension" },
+    "4": { "value": "1rem", "type": "dimension" },
+    "6": { "value": "1.5rem", "type": "dimension" },
+    "8": { "value": "2rem", "type": "dimension" },
+    "12": { "value": "3rem", "type": "dimension" },
+    "16": { "value": "4rem", "type": "dimension" },
+    "20": { "value": "5rem", "type": "dimension" },
+    "24": { "value": "6rem", "type": "dimension" }
+  },
+  "borderRadius": {
+    "sm": { "value": "0.25rem", "type": "dimension" },
+    "md": { "value": "0.5rem", "type": "dimension" },
+    "lg": { "value": "0.75rem", "type": "dimension" },
+    "xl": { "value": "1rem", "type": "dimension" },
+    "2xl": { "value": "1.5rem", "type": "dimension" },
+    "full": { "value": "9999px", "type": "dimension" }
+  },
+  "boxShadow": {
+    "glass-sm": { 
+      "value": "0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06)", 
+      "type": "boxShadow" 
+    },
+    "glass-md": { 
+      "value": "0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.03)", 
+      "type": "boxShadow" 
+    },
+    "glass-lg": { 
+      "value": "0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05)", 
+      "type": "boxShadow" 
+    },
+    "glass-xl": { 
+      "value": "0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04)", 
+      "type": "boxShadow" 
+    }
+  },
+  "backdropBlur": {
+    "sm": { "value": "4px", "type": "dimension" },
+    "md": { "value": "12px", "type": "dimension" },
+    "lg": { "value": "20px", "type": "dimension" },
+    "xl": { "value": "40px", "type": "dimension" }
+  },
+  "opacity": {
+    "disabled": { "value": "0.38", "type": "number" },
+    "inactive": { "value": "0.6", "type": "number" },
+    "hover": { "value": "0.8", "type": "number" },
+    "active": { "value": "0.9", "type": "number" }
+  },
+  "animation": {
+    "duration": {
+      "fast": { "value": "150ms", "type": "duration" },
+      "normal": { "value": "300ms", "type": "duration" },
+      "slow": { "value": "500ms", "type": "duration" }
+    },
+    "easing": {
+      "ease-out": { "value": "cubic-bezier(0, 0, 0.2, 1)", "type": "cubicBezier" },
+      "ease-in-out": { "value": "cubic-bezier(0.4, 0, 0.2, 1)", "type": "cubicBezier" }
+    }
+  }
+}

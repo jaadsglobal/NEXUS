@@ -1,0 +1,25 @@
+{
+  "name": "moon-crm-saas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CRM SaaS para MoOn - Sistema completo PropTech con matching IA, coliving inteligente",
+  "scripts": {
+    "dev": "cd moon-crm && pnpm install --prefer-offline && vite",
+    "build": "cd moon-crm && pnpm install --prefer-offline && rm -rf node_modules/.vite-temp && tsc -b && BUILD_MODE=prod vite build",
+    "preview": "cd moon-crm && pnpm install --prefer-offline && vite preview",
+    "install-deps": "cd moon-crm && pnpm install --prefer-offline",
+    "clean": "rm -rf node_modules .pnpm-store pnpm-lock.yaml && pnpm store prune"
+  },
+  "keywords": [
+    "crm",
+    "saas",
+    "proptech",
+    "coliving",
+    "react",
+    "typescript",
+    "supabase"
+  ],
+  "author": "MoOn Team",
+  "license": "MIT"
+}
