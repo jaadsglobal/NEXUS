@@ -22,13 +22,16 @@ import {
   Users,
   CreditCard,
   Database,
+  Receipt,
+  Sparkles,
+  Bot,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
 
 // Tabs de configuración
-type SettingsTab = 'general' | 'branding' | 'domain' | 'notifications' | 'security'
+type SettingsTab = 'general' | 'branding' | 'domain' | 'billing' | 'notifications' | 'ai'
 
 // Colores predefinidos para el tema
 const THEME_COLORS = [
@@ -75,17 +78,39 @@ export function Settings() {
     email_notifications: true,
     sms_notifications: false,
     push_notifications: true,
+    
+    // Billing / Datos Fiscales (Ley Española)
+    cif_nif: '',
+    razon_social: '',
+    domicilio_fiscal: '',
+    codigo_postal: '',
+    ciudad: '',
+    provincia: '',
+    pais: 'España',
+    iban: '',
+    swift_bic: '',
+    regimen_iva: 'general', // general, simplificado, recargo_equivalencia, exento
+    actividad_economica: '',
+    epígrafe_iae: '',
+    verifactu_enabled: false,
+    verifactu_certificate: '',
+    
+    // AI Providers
+    ai_provider: 'openrouter',
+    ai_api_key: '',
+    ai_default_model: '',
   })
 
   useEffect(() => {
     if (tenant) {
-      setFormData({
+      setFormData(prev => ({
+        ...prev,
         name: tenant.name || '',
         business_name: '', // Extended field
         email: '', // Extended field
         phone: '', // Extended field
         address: '', // Extended field
-        timezone: tenant.settings?.timezone || 'America/Mexico_City',
+        timezone: tenant.settings?.timezone || 'Europe/Madrid',
         language: tenant.settings?.locale || 'es',
         primary_color: tenant.branding?.primaryColor || '#8b5cf6',
         logo_url: tenant.branding?.logo || '',
@@ -95,7 +120,7 @@ export function Settings() {
         email_notifications: true,
         sms_notifications: false,
         push_notifications: true,
-      })
+      }))
     }
   }, [tenant])
 
@@ -211,6 +236,8 @@ export function Settings() {
     { id: 'general', label: 'General', icon: Building2 },
     { id: 'branding', label: 'Marca y Apariencia', icon: Palette },
     { id: 'domain', label: 'Dominio', icon: Globe },
+    { id: 'billing', label: 'Facturación', icon: Receipt },
+    { id: 'ai', label: 'Inteligencia Artificial', icon: Sparkles },
     { id: 'notifications', label: 'Notificaciones', icon: Bell },
   ] as const
 
@@ -594,6 +621,265 @@ export function Settings() {
                           <li>Vuelve aquí y haz clic en "Verificar"</li>
                         </ol>
                       </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Billing Tab - Datos Fiscales España */}
+          {activeTab === 'billing' && (
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-lg font-medium text-foreground mb-2">Datos Fiscales</h2>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Configuración según la normativa fiscal española. Obligatorio para facturación.
+                </p>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">CIF/NIF *</label>
+                    <Input
+                      value={formData.cif_nif}
+                      onChange={(e) => setFormData(prev => ({ ...prev, cif_nif: e.target.value.toUpperCase() }))}
+                      placeholder="B12345678 o 12345678A"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Razón Social *</label>
+                    <Input
+                      value={formData.razon_social}
+                      onChange={(e) => setFormData(prev => ({ ...prev, razon_social: e.target.value }))}
+                      placeholder="Mi Empresa S.L."
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-4 space-y-2">
+                  <label className="text-sm font-medium text-foreground">Domicilio Fiscal *</label>
+                  <Input
+                    value={formData.domicilio_fiscal}
+                    onChange={(e) => setFormData(prev => ({ ...prev, domicilio_fiscal: e.target.value }))}
+                    placeholder="Calle Mayor 1, 2º A"
+                  />
+                </div>
+
+                <div className="mt-4 grid grid-cols-4 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">C.P. *</label>
+                    <Input
+                      value={formData.codigo_postal}
+                      onChange={(e) => setFormData(prev => ({ ...prev, codigo_postal: e.target.value }))}
+                      placeholder="28001"
+                      maxLength={5}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Ciudad *</label>
+                    <Input
+                      value={formData.ciudad}
+                      onChange={(e) => setFormData(prev => ({ ...prev, ciudad: e.target.value }))}
+                      placeholder="Madrid"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Provincia *</label>
+                    <Input
+                      value={formData.provincia}
+                      onChange={(e) => setFormData(prev => ({ ...prev, provincia: e.target.value }))}
+                      placeholder="Madrid"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">País</label>
+                    <Input
+                      value={formData.pais}
+                      disabled
+                      className="bg-muted"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <hr className="border-border" />
+
+              <div>
+                <h3 className="text-md font-medium text-foreground mb-4">Configuración IVA</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Régimen de IVA *</label>
+                    <Select
+                      value={formData.regimen_iva}
+                      onChange={(e) => setFormData(prev => ({ ...prev, regimen_iva: e.target.value }))}
+                      options={[
+                        { value: 'general', label: 'Régimen General (21%)' },
+                        { value: 'simplificado', label: 'Régimen Simplificado' },
+                        { value: 'recargo', label: 'Recargo de Equivalencia' },
+                        { value: 'exento', label: 'Exento de IVA' },
+                        { value: 'intracomunitario', label: 'Operador Intracomunitario' },
+                      ]}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Epígrafe IAE</label>
+                    <Input
+                      value={formData.epígrafe_iae}
+                      onChange={(e) => setFormData(prev => ({ ...prev, epígrafe_iae: e.target.value }))}
+                      placeholder="Ej: 831 - Servicios profesionales"
+                    />
+                  </div>
+                </div>
+                <div className="mt-4 space-y-2">
+                  <label className="text-sm font-medium text-foreground">Actividad Económica</label>
+                  <Input
+                    value={formData.actividad_economica}
+                    onChange={(e) => setFormData(prev => ({ ...prev, actividad_economica: e.target.value }))}
+                    placeholder="Servicios de consultoría empresarial"
+                  />
+                </div>
+              </div>
+
+              <hr className="border-border" />
+
+              <div>
+                <h3 className="text-md font-medium text-foreground mb-4">Datos Bancarios</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">IBAN</label>
+                    <Input
+                      value={formData.iban}
+                      onChange={(e) => setFormData(prev => ({ ...prev, iban: e.target.value.toUpperCase().replace(/\s/g, '') }))}
+                      placeholder="ES91 2100 0418 4502 0005 1332"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">SWIFT/BIC</label>
+                    <Input
+                      value={formData.swift_bic}
+                      onChange={(e) => setFormData(prev => ({ ...prev, swift_bic: e.target.value.toUpperCase() }))}
+                      placeholder="CAIXESBBXXX"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <hr className="border-border" />
+
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 className="text-md font-medium text-foreground">Verifactu</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Sistema de facturación electrónica obligatorio en España desde 2025
+                    </p>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={formData.verifactu_enabled}
+                      onChange={(e) => setFormData(prev => ({ ...prev, verifactu_enabled: e.target.checked }))}
+                      className="sr-only peer"
+                    />
+                    <div className="w-11 h-6 bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+
+                {formData.verifactu_enabled && (
+                  <div className="p-4 bg-amber-50 dark:bg-amber-950/30 rounded-lg border border-amber-200 dark:border-amber-900">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                      <div className="text-sm text-amber-800 dark:text-amber-300">
+                        <p className="font-medium mb-1">Configuración Verifactu</p>
+                        <p className="text-amber-700 dark:text-amber-400 mb-2">
+                          Para cumplir con la normativa Verifactu necesitas:
+                        </p>
+                        <ol className="list-decimal list-inside space-y-1 text-amber-700 dark:text-amber-400">
+                          <li>Certificado digital válido (FNMT o equivalente)</li>
+                          <li>Alta en el sistema SII de la AEAT</li>
+                          <li>Conexión con la pasarela de facturación</li>
+                        </ol>
+                        <Button variant="outline" size="sm" className="mt-3">
+                          <ExternalLink className="h-4 w-4 mr-2" />
+                          Ver guía de configuración
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* AI Tab */}
+          {activeTab === 'ai' && (
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-lg font-medium text-foreground mb-2">Inteligencia Artificial</h2>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Conecta tu proveedor de IA preferido para funciones inteligentes
+                </p>
+
+                <div className="grid grid-cols-1 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Proveedor de IA</label>
+                    <Select
+                      value={formData.ai_provider}
+                      onChange={(e) => setFormData(prev => ({ ...prev, ai_provider: e.target.value }))}
+                      options={[
+                        { value: 'openrouter', label: '🔀 OpenRouter (Recomendado - Múltiples modelos)' },
+                        { value: 'openai', label: '🤖 OpenAI (GPT-4o, GPT-4)' },
+                        { value: 'anthropic', label: '🧠 Anthropic (Claude 3.5)' },
+                        { value: 'google', label: '✨ Google (Gemini 2.0)' },
+                        { value: 'groq', label: '⚡ Groq (Velocidad récord)' },
+                      ]}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">API Key</label>
+                    <Input
+                      type="password"
+                      value={formData.ai_api_key}
+                      onChange={(e) => setFormData(prev => ({ ...prev, ai_api_key: e.target.value }))}
+                      placeholder={`Introduce tu API Key de ${formData.ai_provider}`}
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      Tu API Key se almacena encriptada y nunca se comparte.
+                    </p>
+                  </div>
+
+                  {formData.ai_provider === 'openrouter' && (
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-foreground">Modelo por defecto</label>
+                      <Select
+                        value={formData.ai_default_model}
+                        onChange={(e) => setFormData(prev => ({ ...prev, ai_default_model: e.target.value }))}
+                        options={[
+                          { value: 'openai/gpt-4o', label: 'GPT-4o ($2.5/1M in - $10/1M out)' },
+                          { value: 'anthropic/claude-3.5-sonnet', label: 'Claude 3.5 Sonnet ($3/1M in - $15/1M out)' },
+                          { value: 'google/gemini-2.0-flash', label: 'Gemini 2.0 Flash ($0.075/1M - Económico)' },
+                          { value: 'deepseek/deepseek-chat', label: 'DeepSeek V3 ($0.14/1M - Muy económico)' },
+                          { value: 'meta-llama/llama-3.3-70b-instruct', label: 'Llama 3.3 70B ($0.4/1M - Open source)' },
+                        ]}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-6 p-4 bg-primary/5 rounded-lg border border-primary/20">
+                  <div className="flex items-start gap-3">
+                    <Bot className="h-6 w-6 text-primary flex-shrink-0" />
+                    <div>
+                      <h4 className="font-medium text-foreground">Funciones con IA disponibles</h4>
+                      <ul className="mt-2 text-sm text-muted-foreground space-y-1">
+                        <li>• Generación de descripciones y copywriting</li>
+                        <li>• Respuestas automáticas a clientes</li>
+                        <li>• Análisis de sentimiento en reseñas</li>
+                        <li>• Resúmenes de informes y métricas</li>
+                        <li>• Matching inteligente (inmobiliaria)</li>
+                        <li>• Propuestas comerciales automáticas</li>
+                      </ul>
                     </div>
                   </div>
                 </div>

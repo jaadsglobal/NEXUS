@@ -38,7 +38,10 @@ import {
   Video,
   ClipboardList,
   Layers,
-  Plug
+  Plug,
+  Receipt,
+  Megaphone,
+  TrendingUp,
 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -68,6 +71,9 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Trophy,
   Video,
   ClipboardList,
+  Receipt,
+  Megaphone,
+  TrendingUp,
 }
 
 export function MainLayout() {

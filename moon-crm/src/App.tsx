@@ -16,6 +16,7 @@ import { Gamification } from './pages/Gamification'
 import { IndustrySelector } from './pages/IndustrySelector'
 import { Integrations } from './pages/Integrations'
 import { Settings } from './pages/Settings'
+import { Invoices } from './pages/Invoices'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { MainLayout } from './components/MainLayout'
 import { OnboardingFlow } from './components/OnboardingFlow'
@@ -113,6 +114,8 @@ function AppContent() {
         <Route path="content" element={<Properties />} />
         {/* Common */}
         <Route path="reports" element={<Dashboard />} />
+        <Route path="invoices" element={<Invoices />} />
+        <Route path="ai-tools" element={<Dashboard />} />
         <Route path="users" element={<Users />} />
         <Route path="pricing" element={<Pricing />} />
         <Route path="integrations" element={<Integrations />} />
