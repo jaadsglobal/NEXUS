@@ -99,11 +99,18 @@ function AppContent() {
         <Route path="reservations" element={<Deals />} />
         <Route path="rooms" element={<Properties />} />
         <Route path="guests" element={<Leads />} />
+        <Route path="tables" element={<Properties />} />
+        <Route path="menu" element={<Properties />} />
+        <Route path="reviews" element={<Leads />} />
         <Route path="housekeeping" element={<Properties />} />
+        {/* Fitness */}
+        <Route path="schedule" element={<Deals />} />
         {/* Marketing Agency */}
         <Route path="campaigns" element={<Deals />} />
         <Route path="creatives" element={<Properties />} />
         <Route path="analytics" element={<Dashboard />} />
+        <Route path="automations" element={<Deals />} />
+        <Route path="content" element={<Properties />} />
         {/* Common */}
         <Route path="reports" element={<Dashboard />} />
         <Route path="users" element={<Users />} />
