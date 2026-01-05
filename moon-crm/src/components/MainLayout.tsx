@@ -38,7 +38,8 @@ import {
   Trophy,
   Video,
   ClipboardList,
-  Layers
+  Layers,
+  Plug
 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -92,6 +93,7 @@ export function MainLayout() {
   // Agregar items fijos
   const fixedItems = [
     { path: '/industries', label: 'Industrias', icon: Layers },
+    { path: '/integrations', label: 'Integraciones', icon: Plug },
     { path: '/settings', label: 'Configuración', icon: Settings },
     { path: '/pricing', label: 'Planes', icon: CreditCard },
   ]
