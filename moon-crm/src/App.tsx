@@ -59,16 +59,55 @@ function AppContent() {
       >
         <Route index element={<Dashboard />} />
         <Route path="industries" element={<IndustrySelector />} />
+        {/* Real Estate */}
         <Route path="properties" element={<Properties />} />
-        <Route path="courses" element={<Courses />} />
         <Route path="leads" element={<Leads />} />
         <Route path="deals" element={<Deals />} />
         <Route path="matching" element={<Matching />} />
-        <Route path="users" element={<Users />} />
-        <Route path="pricing" element={<Pricing />} />
+        {/* Education */}
+        <Route path="courses" element={<Courses />} />
         <Route path="materials" element={<Materials />} />
         <Route path="certificates" element={<Certificates />} />
         <Route path="gamification" element={<Gamification />} />
+        {/* E-commerce - mapear a componentes genéricos */}
+        <Route path="products" element={<Properties />} />
+        <Route path="orders" element={<Deals />} />
+        <Route path="customers" element={<Leads />} />
+        <Route path="inventory" element={<Properties />} />
+        <Route path="marketing" element={<Leads />} />
+        {/* Healthcare */}
+        <Route path="patients" element={<Leads />} />
+        <Route path="appointments" element={<Deals />} />
+        <Route path="treatments" element={<Deals />} />
+        <Route path="records" element={<Properties />} />
+        <Route path="billing" element={<Pricing />} />
+        {/* Legal */}
+        <Route path="cases" element={<Deals />} />
+        <Route path="clients" element={<Leads />} />
+        <Route path="documents" element={<Properties />} />
+        <Route path="calendar" element={<Deals />} />
+        {/* Services */}
+        <Route path="services" element={<Properties />} />
+        <Route path="projects" element={<Deals />} />
+        <Route path="quotes" element={<Deals />} />
+        {/* Fitness */}
+        <Route path="members" element={<Leads />} />
+        <Route path="classes" element={<Courses />} />
+        <Route path="trainers" element={<Users />} />
+        <Route path="memberships" element={<Pricing />} />
+        {/* Hospitality */}
+        <Route path="reservations" element={<Deals />} />
+        <Route path="rooms" element={<Properties />} />
+        <Route path="guests" element={<Leads />} />
+        <Route path="housekeeping" element={<Properties />} />
+        {/* Marketing Agency */}
+        <Route path="campaigns" element={<Deals />} />
+        <Route path="creatives" element={<Properties />} />
+        <Route path="analytics" element={<Dashboard />} />
+        {/* Common */}
+        <Route path="reports" element={<Dashboard />} />
+        <Route path="users" element={<Users />} />
+        <Route path="pricing" element={<Pricing />} />
         <Route path="integrations" element={<Integrations />} />
         <Route path="settings" element={<Settings />} />
       </Route>
