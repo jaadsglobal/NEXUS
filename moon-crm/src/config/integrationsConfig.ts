@@ -294,6 +294,92 @@ export const SENDGRID_PROVIDER: IntegrationProvider = {
   ],
 }
 
+// SMTP Propio - Servidor de correo personalizado
+export const CUSTOM_SMTP_PROVIDER: IntegrationProvider = {
+  id: 'custom_smtp',
+  name: 'SMTP Propio',
+  description: 'Configura tu propio servidor SMTP para envío de emails (Gmail, Outlook, servidor propio)',
+  category: 'communication',
+  icon: 'server',
+  website: '',
+  docsUrl: '',
+  isPopular: true,
+  features: [
+    'Servidor SMTP personalizado',
+    'Compatible con Gmail, Outlook, etc.',
+    'Sin límites de terceros',
+    'Control total del envío',
+    'Dominio propio',
+    'Sin costos adicionales',
+  ],
+  requiredFields: [
+    {
+      name: 'smtp_host',
+      label: 'Servidor SMTP',
+      type: 'text',
+      placeholder: 'smtp.gmail.com, smtp.office365.com, mail.tudominio.com',
+      helpText: 'Dirección del servidor SMTP',
+      required: true,
+    },
+    {
+      name: 'smtp_port',
+      label: 'Puerto',
+      type: 'select',
+      options: [
+        { value: '587', label: '587 (TLS - Recomendado)' },
+        { value: '465', label: '465 (SSL)' },
+        { value: '25', label: '25 (Sin cifrado)' },
+      ],
+      required: true,
+    },
+    {
+      name: 'smtp_user',
+      label: 'Usuario SMTP',
+      type: 'text',
+      placeholder: 'tu@email.com',
+      helpText: 'Email o usuario para autenticación',
+      required: true,
+    },
+    {
+      name: 'smtp_password',
+      label: 'Contraseña SMTP',
+      type: 'password',
+      placeholder: 'Contraseña o App Password',
+      helpText: 'Para Gmail usa "Contraseña de aplicación"',
+      required: true,
+    },
+    {
+      name: 'from_email',
+      label: 'Email remitente',
+      type: 'text',
+      placeholder: 'noreply@tudominio.com',
+      required: true,
+    },
+    {
+      name: 'from_name',
+      label: 'Nombre remitente',
+      type: 'text',
+      placeholder: 'Mi Empresa CRM',
+      required: true,
+    },
+  ],
+  optionalFields: [
+    {
+      name: 'smtp_secure',
+      label: 'Conexión segura',
+      type: 'boolean',
+      helpText: 'Usar TLS/SSL (recomendado)',
+    },
+    {
+      name: 'reply_to',
+      label: 'Reply-To',
+      type: 'text',
+      placeholder: 'soporte@tudominio.com',
+      helpText: 'Email para respuestas',
+    },
+  ],
+}
+
 // ============================================================
 // PROVEEDORES DE VERIFICACIÓN (KYC/Identidad)
 // ============================================================
@@ -619,6 +705,7 @@ export const INTEGRATION_PROVIDERS: IntegrationProvider[] = [
   STRIPE_PROVIDER,
   PAYPAL_PROVIDER,
   // Comunicación
+  CUSTOM_SMTP_PROVIDER,
   TWILIO_PROVIDER,
   SENDGRID_PROVIDER,
   // Verificación

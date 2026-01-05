@@ -15,6 +15,7 @@ import { Certificates } from './pages/Certificates'
 import { Gamification } from './pages/Gamification'
 import { IndustrySelector } from './pages/IndustrySelector'
 import { Integrations } from './pages/Integrations'
+import { Settings } from './pages/Settings'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { MainLayout } from './components/MainLayout'
 import { OnboardingFlow } from './components/OnboardingFlow'
@@ -69,6 +70,7 @@ function AppContent() {
         <Route path="certificates" element={<Certificates />} />
         <Route path="gamification" element={<Gamification />} />
         <Route path="integrations" element={<Integrations />} />
+        <Route path="settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -1,0 +1,649 @@
+import { useState, useEffect, useRef } from 'react'
+import { supabase } from '@/lib/supabase'
+import { useTenant } from '@/contexts/TenantContext'
+import {
+  Settings as SettingsIcon,
+  Building2,
+  Globe,
+  Palette,
+  Upload,
+  Save,
+  RefreshCw,
+  Copy,
+  Check,
+  ExternalLink,
+  AlertCircle,
+  Info,
+  Image,
+  Trash2,
+  Mail,
+  Bell,
+  Shield,
+  Users,
+  CreditCard,
+  Database,
+} from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { Input } from '@/components/ui/Input'
+import { Select } from '@/components/ui/Select'
+
+// Tabs de configuración
+type SettingsTab = 'general' | 'branding' | 'domain' | 'notifications' | 'security'
+
+// Colores predefinidos para el tema
+const THEME_COLORS = [
+  { name: 'Violeta', value: '#8b5cf6', gradient: 'from-violet-500 to-purple-600' },
+  { name: 'Azul', value: '#3b82f6', gradient: 'from-blue-500 to-indigo-600' },
+  { name: 'Verde', value: '#10b981', gradient: 'from-emerald-500 to-teal-600' },
+  { name: 'Rosa', value: '#ec4899', gradient: 'from-pink-500 to-rose-600' },
+  { name: 'Naranja', value: '#f97316', gradient: 'from-orange-500 to-amber-600' },
+  { name: 'Rojo', value: '#ef4444', gradient: 'from-red-500 to-rose-600' },
+  { name: 'Cyan', value: '#06b6d4', gradient: 'from-cyan-500 to-blue-600' },
+  { name: 'Lima', value: '#84cc16', gradient: 'from-lime-500 to-green-600' },
+]
+
+export function Settings() {
+  const { tenant } = useTenant()
+  const [activeTab, setActiveTab] = useState<SettingsTab>('general')
+  const [loading, setLoading] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const logoInputRef = useRef<HTMLInputElement>(null)
+  const faviconInputRef = useRef<HTMLInputElement>(null)
+
+  // Estado del formulario
+  const [formData, setFormData] = useState({
+    // General
+    name: '',
+    business_name: '',
+    email: '',
+    phone: '',
+    address: '',
+    timezone: 'America/Mexico_City',
+    language: 'es',
+    
+    // Branding
+    primary_color: '#8b5cf6',
+    logo_url: '',
+    favicon_url: '',
+    
+    // Domain
+    custom_domain: '',
+    subdomain: '',
+    
+    // Notifications
+    email_notifications: true,
+    sms_notifications: false,
+    push_notifications: true,
+  })
+
+  useEffect(() => {
+    if (tenant) {
+      setFormData({
+        name: tenant.name || '',
+        business_name: '', // Extended field
+        email: '', // Extended field
+        phone: '', // Extended field
+        address: '', // Extended field
+        timezone: tenant.settings?.timezone || 'America/Mexico_City',
+        language: tenant.settings?.locale || 'es',
+        primary_color: tenant.branding?.primaryColor || '#8b5cf6',
+        logo_url: tenant.branding?.logo || '',
+        favicon_url: tenant.branding?.favicon || '',
+        custom_domain: tenant.domains?.[0] || '',
+        subdomain: tenant.slug || '',
+        email_notifications: true,
+        sms_notifications: false,
+        push_notifications: true,
+      })
+    }
+  }, [tenant])
+
+  const handleSave = async () => {
+    if (!tenant?.id) return
+
+    try {
+      setLoading(true)
+
+      const { error } = await supabase
+        .from('tenants')
+        .update({
+          name: formData.name,
+          slug: formData.subdomain,
+          domains: formData.custom_domain ? [formData.custom_domain] : [],
+          branding: {
+            ...tenant.branding,
+            logo: formData.logo_url,
+            primaryColor: formData.primary_color,
+            favicon: formData.favicon_url,
+          },
+          settings: {
+            ...tenant.settings,
+            timezone: formData.timezone,
+            locale: formData.language,
+          },
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', tenant.id)
+
+      if (error) throw error
+
+      setSaved(true)
+      setTimeout(() => setSaved(false), 3000)
+    } catch (error) {
+      console.error('Error saving settings:', error)
+      alert('Error al guardar la configuración')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file || !tenant?.id) return
+
+    try {
+      setLoading(true)
+
+      // Upload to Supabase Storage
+      const fileExt = file.name.split('.').pop()
+      const fileName = `${tenant.id}/logo.${fileExt}`
+
+      const { data, error } = await supabase.storage
+        .from('tenant-assets')
+        .upload(fileName, file, { upsert: true })
+
+      if (error) throw error
+
+      // Get public URL
+      const { data: urlData } = supabase.storage
+        .from('tenant-assets')
+        .getPublicUrl(fileName)
+
+      setFormData(prev => ({ ...prev, logo_url: urlData.publicUrl }))
+    } catch (error) {
+      console.error('Error uploading logo:', error)
+      alert('Error al subir el logo. Asegúrate de que el bucket "tenant-assets" existe.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleFaviconUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file || !tenant?.id) return
+
+    try {
+      setLoading(true)
+
+      const fileExt = file.name.split('.').pop()
+      const fileName = `${tenant.id}/favicon.${fileExt}`
+
+      const { error } = await supabase.storage
+        .from('tenant-assets')
+        .upload(fileName, file, { upsert: true })
+
+      if (error) throw error
+
+      const { data: urlData } = supabase.storage
+        .from('tenant-assets')
+        .getPublicUrl(fileName)
+
+      setFormData(prev => ({ ...prev, favicon_url: urlData.publicUrl }))
+    } catch (error) {
+      console.error('Error uploading favicon:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const removeLogo = () => {
+    setFormData(prev => ({ ...prev, logo_url: '' }))
+  }
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  const tabs = [
+    { id: 'general', label: 'General', icon: Building2 },
+    { id: 'branding', label: 'Marca y Apariencia', icon: Palette },
+    { id: 'domain', label: 'Dominio', icon: Globe },
+    { id: 'notifications', label: 'Notificaciones', icon: Bell },
+  ] as const
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="p-2 bg-primary/10 rounded-lg">
+            <SettingsIcon className="h-6 w-6 text-primary" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-semibold text-foreground">Configuración</h1>
+            <p className="text-sm text-muted-foreground">
+              Personaliza tu CRM y configura tu cuenta
+            </p>
+          </div>
+        </div>
+        <Button onClick={handleSave} disabled={loading}>
+          {loading ? (
+            <RefreshCw className="h-4 w-4 animate-spin mr-2" />
+          ) : saved ? (
+            <Check className="h-4 w-4 mr-2" />
+          ) : (
+            <Save className="h-4 w-4 mr-2" />
+          )}
+          {saved ? 'Guardado' : 'Guardar cambios'}
+        </Button>
+      </div>
+
+      <div className="flex gap-6">
+        {/* Sidebar Tabs */}
+        <div className="w-64 space-y-1">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors ${
+                activeTab === tab.id
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-foreground hover:bg-muted'
+              }`}
+            >
+              <tab.icon className="h-5 w-5" />
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Content */}
+        <div className="flex-1 bg-card border border-border rounded-xl p-6">
+          {/* General Tab */}
+          {activeTab === 'general' && (
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-lg font-medium text-foreground mb-4">Información General</h2>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Nombre del CRM</label>
+                    <Input
+                      value={formData.name}
+                      onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                      placeholder="Mi Empresa CRM"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Razón Social</label>
+                    <Input
+                      value={formData.business_name}
+                      onChange={(e) => setFormData(prev => ({ ...prev, business_name: e.target.value }))}
+                      placeholder="Mi Empresa S.A. de C.V."
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Email de contacto</label>
+                    <Input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                      placeholder="contacto@miempresa.com"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Teléfono</label>
+                    <Input
+                      value={formData.phone}
+                      onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                      placeholder="+52 55 1234 5678"
+                    />
+                  </div>
+                  <div className="col-span-2 space-y-2">
+                    <label className="text-sm font-medium text-foreground">Dirección</label>
+                    <Input
+                      value={formData.address}
+                      onChange={(e) => setFormData(prev => ({ ...prev, address: e.target.value }))}
+                      placeholder="Av. Principal #123, Col. Centro, CDMX"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Zona horaria</label>
+                    <Select
+                      value={formData.timezone}
+                      onChange={(e) => setFormData(prev => ({ ...prev, timezone: e.target.value }))}
+                      options={[
+                        { value: 'America/Mexico_City', label: 'Ciudad de México (GMT-6)' },
+                        { value: 'America/Bogota', label: 'Bogotá (GMT-5)' },
+                        { value: 'America/Lima', label: 'Lima (GMT-5)' },
+                        { value: 'America/Santiago', label: 'Santiago (GMT-4)' },
+                        { value: 'America/Buenos_Aires', label: 'Buenos Aires (GMT-3)' },
+                        { value: 'Europe/Madrid', label: 'Madrid (GMT+1)' },
+                      ]}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-foreground">Idioma</label>
+                    <Select
+                      value={formData.language}
+                      onChange={(e) => setFormData(prev => ({ ...prev, language: e.target.value }))}
+                      options={[
+                        { value: 'es', label: 'Español' },
+                        { value: 'en', label: 'English' },
+                        { value: 'pt', label: 'Português' },
+                      ]}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Branding Tab */}
+          {activeTab === 'branding' && (
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-lg font-medium text-foreground mb-4">Logo de la Empresa</h2>
+                <div className="flex items-start gap-6">
+                  {/* Logo Preview */}
+                  <div className="w-32 h-32 border-2 border-dashed border-border rounded-xl flex items-center justify-center bg-muted/50 overflow-hidden">
+                    {formData.logo_url ? (
+                      <img
+                        src={formData.logo_url}
+                        alt="Logo"
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <Image className="h-10 w-10 text-muted-foreground" />
+                    )}
+                  </div>
+                  <div className="flex-1 space-y-3">
+                    <p className="text-sm text-muted-foreground">
+                      Sube el logo de tu empresa. Recomendamos una imagen PNG o SVG de al menos 512x512px.
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        onClick={() => logoInputRef.current?.click()}
+                      >
+                        <Upload className="h-4 w-4 mr-2" />
+                        Subir Logo
+                      </Button>
+                      {formData.logo_url && (
+                        <Button
+                          variant="ghost"
+                          onClick={removeLogo}
+                          className="text-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Eliminar
+                        </Button>
+                      )}
+                    </div>
+                    <input
+                      ref={logoInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={handleLogoUpload}
+                      className="hidden"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Favicon */}
+              <div>
+                <h2 className="text-lg font-medium text-foreground mb-4">Favicon</h2>
+                <div className="flex items-start gap-6">
+                  <div className="w-16 h-16 border-2 border-dashed border-border rounded-lg flex items-center justify-center bg-muted/50 overflow-hidden">
+                    {formData.favicon_url ? (
+                      <img
+                        src={formData.favicon_url}
+                        alt="Favicon"
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <Image className="h-6 w-6 text-muted-foreground" />
+                    )}
+                  </div>
+                  <div className="flex-1 space-y-3">
+                    <p className="text-sm text-muted-foreground">
+                      Icono que aparece en la pestaña del navegador. Usa una imagen cuadrada de 32x32px o 64x64px.
+                    </p>
+                    <Button
+                      variant="outline"
+                      onClick={() => faviconInputRef.current?.click()}
+                    >
+                      <Upload className="h-4 w-4 mr-2" />
+                      Subir Favicon
+                    </Button>
+                    <input
+                      ref={faviconInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={handleFaviconUpload}
+                      className="hidden"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Color Selector */}
+              <div>
+                <h2 className="text-lg font-medium text-foreground mb-4">Color Principal</h2>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Elige el color que representará tu marca en todo el CRM
+                </p>
+                <div className="grid grid-cols-4 gap-3">
+                  {THEME_COLORS.map((color) => (
+                    <button
+                      key={color.value}
+                      onClick={() => setFormData(prev => ({ ...prev, primary_color: color.value }))}
+                      className={`relative p-4 rounded-xl border-2 transition-all ${
+                        formData.primary_color === color.value
+                          ? 'border-foreground ring-2 ring-offset-2 ring-foreground'
+                          : 'border-transparent hover:border-muted-foreground/50'
+                      }`}
+                    >
+                      <div
+                        className={`h-12 rounded-lg bg-gradient-to-r ${color.gradient}`}
+                      />
+                      <p className="text-sm font-medium text-foreground mt-2 text-center">
+                        {color.name}
+                      </p>
+                      {formData.primary_color === color.value && (
+                        <div className="absolute top-2 right-2 w-5 h-5 bg-foreground rounded-full flex items-center justify-center">
+                          <Check className="h-3 w-3 text-background" />
+                        </div>
+                      )}
+                    </button>
+                  ))}
+                </div>
+                
+                {/* Custom Color */}
+                <div className="mt-4 flex items-center gap-4">
+                  <label className="text-sm font-medium text-foreground">Color personalizado:</label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="color"
+                      value={formData.primary_color}
+                      onChange={(e) => setFormData(prev => ({ ...prev, primary_color: e.target.value }))}
+                      className="w-10 h-10 rounded-lg cursor-pointer border-0"
+                    />
+                    <Input
+                      value={formData.primary_color}
+                      onChange={(e) => setFormData(prev => ({ ...prev, primary_color: e.target.value }))}
+                      placeholder="#8b5cf6"
+                      className="w-32"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Domain Tab */}
+          {activeTab === 'domain' && (
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-lg font-medium text-foreground mb-2">Subdominio</h2>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Tu CRM estará disponible en un subdominio gratuito
+                </p>
+                <div className="flex items-center gap-2">
+                  <Input
+                    value={formData.subdomain}
+                    onChange={(e) => setFormData(prev => ({ ...prev, subdomain: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') }))}
+                    placeholder="miempresa"
+                    className="w-48"
+                  />
+                  <span className="text-muted-foreground">.mooncrm.app</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => copyToClipboard(`${formData.subdomain}.mooncrm.app`)}
+                  >
+                    {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="border-t border-border pt-6">
+                <h2 className="text-lg font-medium text-foreground mb-2">Dominio Personalizado</h2>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Usa tu propio dominio o subdominio para acceder al CRM
+                </p>
+                
+                <div className="space-y-4">
+                  <Input
+                    value={formData.custom_domain}
+                    onChange={(e) => setFormData(prev => ({ ...prev, custom_domain: e.target.value }))}
+                    placeholder="crm.miempresa.com"
+                  />
+                  
+                  {formData.custom_domain && (
+                    <div className="p-4 bg-muted rounded-lg space-y-4">
+                      <div className="flex items-start gap-2">
+                        <Info className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                        <div className="space-y-2">
+                          <p className="text-sm font-medium text-foreground">
+                            Configuración DNS requerida
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            Agrega el siguiente registro CNAME en tu proveedor de DNS:
+                          </p>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-background p-4 rounded-lg border border-border">
+                        <table className="w-full text-sm">
+                          <thead>
+                            <tr className="text-muted-foreground">
+                              <th className="text-left pb-2">Tipo</th>
+                              <th className="text-left pb-2">Nombre</th>
+                              <th className="text-left pb-2">Valor</th>
+                              <th className="text-left pb-2">TTL</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr className="text-foreground">
+                              <td className="py-1 font-mono">CNAME</td>
+                              <td className="py-1 font-mono">
+                                {formData.custom_domain.split('.')[0] || 'crm'}
+                              </td>
+                              <td className="py-1 font-mono flex items-center gap-2">
+                                cname.vercel-dns.com
+                                <button
+                                  onClick={() => copyToClipboard('cname.vercel-dns.com')}
+                                  className="text-muted-foreground hover:text-foreground"
+                                >
+                                  <Copy className="h-3 w-3" />
+                                </button>
+                              </td>
+                              <td className="py-1 font-mono">3600</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-warning rounded-full animate-pulse" />
+                          <span className="text-sm text-muted-foreground">Verificando DNS...</span>
+                        </div>
+                        <Button variant="outline" size="sm">
+                          <RefreshCw className="h-4 w-4 mr-2" />
+                          Verificar
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                  
+                  <div className="p-4 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-900">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <div className="text-sm text-blue-800 dark:text-blue-300">
+                        <p className="font-medium mb-1">¿Cómo apuntar tu dominio?</p>
+                        <ol className="list-decimal list-inside space-y-1 text-blue-700 dark:text-blue-400">
+                          <li>Ingresa a tu proveedor de dominio (GoDaddy, Namecheap, Cloudflare, etc.)</li>
+                          <li>Ve a la sección de DNS o Gestión de DNS</li>
+                          <li>Agrega un nuevo registro CNAME con los datos de arriba</li>
+                          <li>Espera entre 5 minutos y 48 horas para la propagación</li>
+                          <li>Vuelve aquí y haz clic en "Verificar"</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Notifications Tab */}
+          {activeTab === 'notifications' && (
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-lg font-medium text-foreground mb-4">Preferencias de Notificaciones</h2>
+                <div className="space-y-4">
+                  <label className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <Mail className="h-5 w-5 text-muted-foreground" />
+                      <div>
+                        <p className="font-medium text-foreground">Notificaciones por Email</p>
+                        <p className="text-sm text-muted-foreground">Recibe alertas y resúmenes por email</p>
+                      </div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={formData.email_notifications}
+                      onChange={(e) => setFormData(prev => ({ ...prev, email_notifications: e.target.checked }))}
+                      className="w-5 h-5 rounded border-muted-foreground"
+                    />
+                  </label>
+
+                  <label className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <Bell className="h-5 w-5 text-muted-foreground" />
+                      <div>
+                        <p className="font-medium text-foreground">Notificaciones Push</p>
+                        <p className="text-sm text-muted-foreground">Recibe notificaciones en el navegador</p>
+                      </div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={formData.push_notifications}
+                      onChange={(e) => setFormData(prev => ({ ...prev, push_notifications: e.target.checked }))}
+                      className="w-5 h-5 rounded border-muted-foreground"
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
