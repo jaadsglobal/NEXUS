@@ -1,24 +1,92 @@
+// =====================================================
+// TIPOS BASE
+// =====================================================
 export type UserStatus = 'active' | 'inactive' | 'suspended' | 'pending'
 export type SubscriptionStatus = 'active' | 'past_due' | 'canceled' | 'trialing' | 'incomplete'
-export type SubscriptionPlan = 'basic' | 'grow' | 'pro' | 'enterprise'
-export type PropertyType = 'apartment' | 'house' | 'room' | 'studio' | 'coliving'
-export type PropertyStatus = 'available' | 'occupied' | 'maintenance' | 'unavailable'
-export type RoomStatus = 'available' | 'reserved' | 'occupied' | 'maintenance'
-export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'converted' | 'lost'
-export type LeadSource = 'website' | 'referral' | 'social_media' | 'email' | 'phone' | 'walk_in' | 'partner'
-export type DealStage = 'open' | 'negotiation' | 'contract' | 'closed_won' | 'closed_lost'
+export type SubscriptionPlan = 'starter' | 'professional' | 'enterprise'
+export type PropertyType = string // Dynamic per industry
+export type PropertyStatus = string // Dynamic per industry
+export type RoomStatus = string // Dynamic per industry
+export type LeadStatus = string // Dynamic per industry
+export type LeadSource = string // Dynamic per industry
+export type DealStage = string // Dynamic per industry (each industry has different stages)
 export type PaymentStatus = 'pending' | 'processing' | 'completed' | 'failed' | 'refunded' | 'disputed'
 export type PaymentMethod = 'card' | 'ach' | 'wire' | 'cash' | 'check' | 'other'
+
+// =====================================================
+// INDUSTRIAS SOPORTADAS
+// =====================================================
+export type IndustryType = 
+  | 'real_estate'
+  | 'education'
+  | 'ecommerce'
+  | 'healthcare'
+  | 'legal'
+  | 'services'
+  | 'fitness'
+  | 'hospitality'
+
+export interface IndustryConfig {
+  id: IndustryType
+  name: string
+  description: string
+  icon: string
+  color: string
+  gradient: string
+  modules: ModuleConfig[]
+  terminology: IndustryTerminology
+  dashboardWidgets: string[]
+  features: string[]
+}
+
+export interface ModuleConfig {
+  id: string
+  name: string
+  icon: string
+  path: string
+  enabled: boolean
+  order: number
+}
+
+export interface IndustryTerminology {
+  lead: string
+  leads: string
+  deal: string
+  deals: string
+  property: string
+  properties: string
+  client: string
+  clients: string
+  pipeline: string
+}
+
+// =====================================================
+// ONBOARDING
+// =====================================================
+export type OnboardingStep = 'industry' | 'company' | 'customize' | 'team' | 'complete'
+
+export interface OnboardingState {
+  currentStep: OnboardingStep
+  industry?: IndustryType
+  companyName?: string
+  companySize?: string
+  goals?: string[]
+  brandColor?: string
+  teamEmails?: string[]
+  completed: boolean
+}
 
 export interface Tenant {
   id: string
   name: string
   slug: string
+  industry: IndustryType
   domains: string[]
   branding: {
     logo?: string
     primaryColor?: string
     secondaryColor?: string
+    favicon?: string
   }
   settings: {
     plan: SubscriptionPlan
@@ -26,11 +94,16 @@ export interface Tenant {
     limits: {
       seats: number
       properties: number
-      rate_limit: number
+      leads_monthly: number
+      storage_gb: number
     }
     locale: string
+    timezone: string
     currency: string
+    date_format: string
   }
+  onboarding_completed: boolean
+  trial_ends_at?: string
   is_active: boolean
   created_at: string
   updated_at: string

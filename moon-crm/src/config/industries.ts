@@ -1,0 +1,268 @@
+import { IndustryConfig, IndustryType } from '../types/database'
+
+// =====================================================
+// CONFIGURACIÓN DE INDUSTRIAS
+// =====================================================
+
+export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
+  real_estate: {
+    id: 'real_estate',
+    name: 'Inmobiliaria',
+    description: 'Gestiona propiedades, inquilinos y contratos de alquiler',
+    icon: '🏠',
+    color: '#8b5cf6',
+    gradient: 'from-violet-500 to-purple-600',
+    modules: [
+      { id: 'dashboard', name: 'Dashboard', icon: 'LayoutDashboard', path: '/', enabled: true, order: 1 },
+      { id: 'properties', name: 'Propiedades', icon: 'Building2', path: '/properties', enabled: true, order: 2 },
+      { id: 'leads', name: 'Prospectos', icon: 'Users', path: '/leads', enabled: true, order: 3 },
+      { id: 'deals', name: 'Contratos', icon: 'FileText', path: '/deals', enabled: true, order: 4 },
+      { id: 'matching', name: 'Matching IA', icon: 'Sparkles', path: '/matching', enabled: true, order: 5 },
+      { id: 'calendar', name: 'Calendario', icon: 'Calendar', path: '/calendar', enabled: true, order: 6 },
+      { id: 'reports', name: 'Reportes', icon: 'BarChart3', path: '/reports', enabled: true, order: 7 },
+    ],
+    terminology: {
+      lead: 'Prospecto',
+      leads: 'Prospectos',
+      deal: 'Contrato',
+      deals: 'Contratos',
+      property: 'Propiedad',
+      properties: 'Propiedades',
+      client: 'Inquilino',
+      clients: 'Inquilinos',
+      pipeline: 'Pipeline de Alquileres',
+    },
+    dashboardWidgets: ['revenue', 'occupancy', 'leads', 'contracts', 'properties_map'],
+    features: ['matching_ai', 'virtual_tours', 'tenant_screening', 'lease_management'],
+  },
+
+  education: {
+    id: 'education',
+    name: 'Educación Online',
+    description: 'Vende cursos, gestiona estudiantes y certifica conocimientos',
+    icon: '📚',
+    color: '#3b82f6',
+    gradient: 'from-blue-500 to-indigo-600',
+    modules: [
+      { id: 'dashboard', name: 'Dashboard', icon: 'LayoutDashboard', path: '/', enabled: true, order: 1 },
+      { id: 'courses', name: 'Cursos', icon: 'BookOpen', path: '/courses', enabled: true, order: 2 },
+      { id: 'students', name: 'Estudiantes', icon: 'GraduationCap', path: '/leads', enabled: true, order: 3 },
+      { id: 'enrollments', name: 'Matrículas', icon: 'ClipboardList', path: '/deals', enabled: true, order: 4 },
+      { id: 'materials', name: 'Materiales', icon: 'FolderOpen', path: '/materials', enabled: true, order: 5 },
+      { id: 'certificates', name: 'Certificados', icon: 'Award', path: '/certificates', enabled: true, order: 6 },
+      { id: 'gamification', name: 'Gamificación', icon: 'Trophy', path: '/gamification', enabled: true, order: 7 },
+    ],
+    terminology: {
+      lead: 'Estudiante',
+      leads: 'Estudiantes',
+      deal: 'Matrícula',
+      deals: 'Matrículas',
+      property: 'Curso',
+      properties: 'Cursos',
+      client: 'Estudiante',
+      clients: 'Estudiantes',
+      pipeline: 'Pipeline de Matrículas',
+    },
+    dashboardWidgets: ['revenue', 'students', 'enrollments', 'completion_rate', 'courses_popular'],
+    features: ['video_hosting', 'quizzes', 'certificates', 'drip_content', 'community'],
+  },
+
+  ecommerce: {
+    id: 'ecommerce',
+    name: 'E-commerce',
+    description: 'Gestiona tu tienda online, pedidos y clientes',
+    icon: '🛒',
+    color: '#10b981',
+    gradient: 'from-emerald-500 to-teal-600',
+    modules: [
+      { id: 'dashboard', name: 'Dashboard', icon: 'LayoutDashboard', path: '/', enabled: true, order: 1 },
+      { id: 'products', name: 'Productos', icon: 'Package', path: '/products', enabled: true, order: 2 },
+      { id: 'orders', name: 'Pedidos', icon: 'ShoppingCart', path: '/orders', enabled: true, order: 3 },
+      { id: 'customers', name: 'Clientes', icon: 'Users', path: '/customers', enabled: true, order: 4 },
+      { id: 'inventory', name: 'Inventario', icon: 'Warehouse', path: '/inventory', enabled: true, order: 5 },
+      { id: 'marketing', name: 'Marketing', icon: 'Megaphone', path: '/marketing', enabled: true, order: 6 },
+      { id: 'reports', name: 'Reportes', icon: 'BarChart3', path: '/reports', enabled: true, order: 7 },
+    ],
+    terminology: {
+      lead: 'Visitante',
+      leads: 'Visitantes',
+      deal: 'Pedido',
+      deals: 'Pedidos',
+      property: 'Producto',
+      properties: 'Productos',
+      client: 'Cliente',
+      clients: 'Clientes',
+      pipeline: 'Pipeline de Ventas',
+    },
+    dashboardWidgets: ['revenue', 'orders', 'average_order', 'conversion_rate', 'top_products'],
+    features: ['cart_recovery', 'product_reviews', 'inventory_alerts', 'multi_currency'],
+  },
+
+  healthcare: {
+    id: 'healthcare',
+    name: 'Salud & Clínicas',
+    description: 'Administra pacientes, citas y expedientes médicos',
+    icon: '🏥',
+    color: '#ef4444',
+    gradient: 'from-red-500 to-rose-600',
+    modules: [
+      { id: 'dashboard', name: 'Dashboard', icon: 'LayoutDashboard', path: '/', enabled: true, order: 1 },
+      { id: 'patients', name: 'Pacientes', icon: 'Heart', path: '/patients', enabled: true, order: 2 },
+      { id: 'appointments', name: 'Citas', icon: 'CalendarCheck', path: '/appointments', enabled: true, order: 3 },
+      { id: 'treatments', name: 'Tratamientos', icon: 'Stethoscope', path: '/treatments', enabled: true, order: 4 },
+      { id: 'records', name: 'Expedientes', icon: 'FileHeart', path: '/records', enabled: true, order: 5 },
+      { id: 'billing', name: 'Facturación', icon: 'Receipt', path: '/billing', enabled: true, order: 6 },
+      { id: 'reports', name: 'Reportes', icon: 'BarChart3', path: '/reports', enabled: true, order: 7 },
+    ],
+    terminology: {
+      lead: 'Prospecto',
+      leads: 'Prospectos',
+      deal: 'Tratamiento',
+      deals: 'Tratamientos',
+      property: 'Servicio',
+      properties: 'Servicios',
+      client: 'Paciente',
+      clients: 'Pacientes',
+      pipeline: 'Pipeline de Tratamientos',
+    },
+    dashboardWidgets: ['appointments_today', 'patients', 'revenue', 'treatments', 'satisfaction'],
+    features: ['appointment_reminders', 'medical_records', 'prescriptions', 'telemedicine'],
+  },
+
+  legal: {
+    id: 'legal',
+    name: 'Legal & Abogados',
+    description: 'Gestiona casos, clientes y documentos legales',
+    icon: '⚖️',
+    color: '#6366f1',
+    gradient: 'from-indigo-500 to-violet-600',
+    modules: [
+      { id: 'dashboard', name: 'Dashboard', icon: 'LayoutDashboard', path: '/', enabled: true, order: 1 },
+      { id: 'cases', name: 'Casos', icon: 'Briefcase', path: '/cases', enabled: true, order: 2 },
+      { id: 'clients', name: 'Clientes', icon: 'Users', path: '/clients', enabled: true, order: 3 },
+      { id: 'documents', name: 'Documentos', icon: 'FileText', path: '/documents', enabled: true, order: 4 },
+      { id: 'calendar', name: 'Agenda', icon: 'Calendar', path: '/calendar', enabled: true, order: 5 },
+      { id: 'billing', name: 'Facturación', icon: 'Receipt', path: '/billing', enabled: true, order: 6 },
+      { id: 'reports', name: 'Reportes', icon: 'BarChart3', path: '/reports', enabled: true, order: 7 },
+    ],
+    terminology: {
+      lead: 'Prospecto',
+      leads: 'Prospectos',
+      deal: 'Caso',
+      deals: 'Casos',
+      property: 'Servicio',
+      properties: 'Servicios',
+      client: 'Cliente',
+      clients: 'Clientes',
+      pipeline: 'Pipeline de Casos',
+    },
+    dashboardWidgets: ['active_cases', 'billable_hours', 'revenue', 'deadlines', 'win_rate'],
+    features: ['document_templates', 'time_tracking', 'court_deadlines', 'client_portal'],
+  },
+
+  services: {
+    id: 'services',
+    name: 'Servicios Profesionales',
+    description: 'Ideal para consultores, agencias y freelancers',
+    icon: '🔧',
+    color: '#f59e0b',
+    gradient: 'from-amber-500 to-orange-600',
+    modules: [
+      { id: 'dashboard', name: 'Dashboard', icon: 'LayoutDashboard', path: '/', enabled: true, order: 1 },
+      { id: 'projects', name: 'Proyectos', icon: 'FolderKanban', path: '/projects', enabled: true, order: 2 },
+      { id: 'clients', name: 'Clientes', icon: 'Users', path: '/clients', enabled: true, order: 3 },
+      { id: 'proposals', name: 'Propuestas', icon: 'FileText', path: '/proposals', enabled: true, order: 4 },
+      { id: 'tasks', name: 'Tareas', icon: 'CheckSquare', path: '/tasks', enabled: true, order: 5 },
+      { id: 'invoices', name: 'Facturas', icon: 'Receipt', path: '/invoices', enabled: true, order: 6 },
+      { id: 'reports', name: 'Reportes', icon: 'BarChart3', path: '/reports', enabled: true, order: 7 },
+    ],
+    terminology: {
+      lead: 'Prospecto',
+      leads: 'Prospectos',
+      deal: 'Proyecto',
+      deals: 'Proyectos',
+      property: 'Servicio',
+      properties: 'Servicios',
+      client: 'Cliente',
+      clients: 'Clientes',
+      pipeline: 'Pipeline de Proyectos',
+    },
+    dashboardWidgets: ['revenue', 'projects', 'proposals', 'conversion_rate', 'tasks_pending'],
+    features: ['proposals', 'contracts', 'time_tracking', 'project_management'],
+  },
+
+  fitness: {
+    id: 'fitness',
+    name: 'Fitness & Gimnasios',
+    description: 'Gestiona membresías, clases y entrenadores',
+    icon: '🏋️',
+    color: '#ec4899',
+    gradient: 'from-pink-500 to-rose-600',
+    modules: [
+      { id: 'dashboard', name: 'Dashboard', icon: 'LayoutDashboard', path: '/', enabled: true, order: 1 },
+      { id: 'members', name: 'Miembros', icon: 'Users', path: '/members', enabled: true, order: 2 },
+      { id: 'classes', name: 'Clases', icon: 'Dumbbell', path: '/classes', enabled: true, order: 3 },
+      { id: 'trainers', name: 'Entrenadores', icon: 'UserCheck', path: '/trainers', enabled: true, order: 4 },
+      { id: 'memberships', name: 'Membresías', icon: 'CreditCard', path: '/memberships', enabled: true, order: 5 },
+      { id: 'schedule', name: 'Horarios', icon: 'Calendar', path: '/schedule', enabled: true, order: 6 },
+      { id: 'reports', name: 'Reportes', icon: 'BarChart3', path: '/reports', enabled: true, order: 7 },
+    ],
+    terminology: {
+      lead: 'Prospecto',
+      leads: 'Prospectos',
+      deal: 'Membresía',
+      deals: 'Membresías',
+      property: 'Clase',
+      properties: 'Clases',
+      client: 'Miembro',
+      clients: 'Miembros',
+      pipeline: 'Pipeline de Membresías',
+    },
+    dashboardWidgets: ['members', 'check_ins', 'revenue', 'class_attendance', 'retention'],
+    features: ['check_in', 'class_booking', 'progress_tracking', 'nutrition_plans'],
+  },
+
+  hospitality: {
+    id: 'hospitality',
+    name: 'Restaurantes & Hoteles',
+    description: 'Reservaciones, mesas y gestión de huéspedes',
+    icon: '🍽️',
+    color: '#14b8a6',
+    gradient: 'from-teal-500 to-cyan-600',
+    modules: [
+      { id: 'dashboard', name: 'Dashboard', icon: 'LayoutDashboard', path: '/', enabled: true, order: 1 },
+      { id: 'reservations', name: 'Reservaciones', icon: 'CalendarCheck', path: '/reservations', enabled: true, order: 2 },
+      { id: 'guests', name: 'Huéspedes', icon: 'Users', path: '/guests', enabled: true, order: 3 },
+      { id: 'tables', name: 'Mesas/Habitaciones', icon: 'LayoutGrid', path: '/tables', enabled: true, order: 4 },
+      { id: 'menu', name: 'Menú/Servicios', icon: 'UtensilsCrossed', path: '/menu', enabled: true, order: 5 },
+      { id: 'reviews', name: 'Reseñas', icon: 'Star', path: '/reviews', enabled: true, order: 6 },
+      { id: 'reports', name: 'Reportes', icon: 'BarChart3', path: '/reports', enabled: true, order: 7 },
+    ],
+    terminology: {
+      lead: 'Prospecto',
+      leads: 'Prospectos',
+      deal: 'Reservación',
+      deals: 'Reservaciones',
+      property: 'Mesa',
+      properties: 'Mesas',
+      client: 'Huésped',
+      clients: 'Huéspedes',
+      pipeline: 'Pipeline de Reservaciones',
+    },
+    dashboardWidgets: ['reservations_today', 'guests', 'revenue', 'occupancy', 'reviews_avg'],
+    features: ['online_reservations', 'table_management', 'reviews_integration', 'loyalty_program'],
+  },
+}
+
+// Helper para obtener la configuración de una industria
+export const getIndustryConfig = (industry: IndustryType): IndustryConfig => {
+  return INDUSTRIES[industry] || INDUSTRIES.real_estate
+}
+
+// Lista de industrias para el selector
+export const INDUSTRY_LIST = Object.values(INDUSTRIES)
+
+// Obtener terminología específica
+export const getTerminology = (industry: IndustryType) => {
+  return INDUSTRIES[industry]?.terminology || INDUSTRIES.real_estate.terminology
+}

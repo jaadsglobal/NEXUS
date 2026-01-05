@@ -207,7 +207,7 @@ export function Pricing() {
           Planes y Precios
         </h1>
         <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-          Elige el plan perfecto para tu negocio de coliving. Todos los planes incluyen actualizaciones gratuitas y soporte técnico.
+          Elige el plan perfecto para tu negocio. Todos los planes incluyen actualizaciones gratuitas y soporte técnico.
         </p>
       </div>
 

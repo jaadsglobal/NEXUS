@@ -5,6 +5,15 @@
 @layer base {
   :root {
     --radius: 0.5rem;
+    
+    /* Industry Theme Variables - Default (Real Estate) */
+    --industry-primary: #8b5cf6;
+    --industry-primary-light: #a78bfa;
+    --industry-primary-dark: #7c3aed;
+    --industry-gradient-start: #8b5cf6;
+    --industry-gradient-end: #6366f1;
+    
+    /* Sidebar */
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -12,7 +21,18 @@
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    /* Modern Clean Base */
+    --background: #ffffff;
+    --foreground: #111827;
+    --card: #ffffff;
+    --card-foreground: #111827;
+    --muted: #f9fafb;
+    --muted-foreground: #6b7280;
+    --border: #e5e7eb;
+    --input: #e5e7eb;
+    --ring: var(--industry-primary);
   }
 
   .dark {
@@ -23,7 +43,112 @@
     --sidebar-accent: 240 3.7% 15.9%;
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    --background: #111827;
+    --foreground: #f9fafb;
+    --card: #1f2937;
+    --card-foreground: #f9fafb;
+    --muted: #374151;
+    --muted-foreground: #9ca3af;
+    --border: #374151;
+    --input: #374151;
+  }
+  
+  /* Industry-specific theme classes */
+  .theme-real_estate {
+    --industry-primary: #8b5cf6;
+    --industry-primary-light: #a78bfa;
+    --industry-primary-dark: #7c3aed;
+    --industry-gradient-start: #8b5cf6;
+    --industry-gradient-end: #6366f1;
+  }
+  
+  .theme-education {
+    --industry-primary: #3b82f6;
+    --industry-primary-light: #60a5fa;
+    --industry-primary-dark: #2563eb;
+    --industry-gradient-start: #3b82f6;
+    --industry-gradient-end: #0ea5e9;
+  }
+  
+  .theme-ecommerce {
+    --industry-primary: #f97316;
+    --industry-primary-light: #fb923c;
+    --industry-primary-dark: #ea580c;
+    --industry-gradient-start: #f97316;
+    --industry-gradient-end: #eab308;
+  }
+  
+  .theme-healthcare {
+    --industry-primary: #10b981;
+    --industry-primary-light: #34d399;
+    --industry-primary-dark: #059669;
+    --industry-gradient-start: #10b981;
+    --industry-gradient-end: #14b8a6;
+  }
+  
+  .theme-legal {
+    --industry-primary: #6366f1;
+    --industry-primary-light: #818cf8;
+    --industry-primary-dark: #4f46e5;
+    --industry-gradient-start: #6366f1;
+    --industry-gradient-end: #8b5cf6;
+  }
+  
+  .theme-services {
+    --industry-primary: #ec4899;
+    --industry-primary-light: #f472b6;
+    --industry-primary-dark: #db2777;
+    --industry-gradient-start: #ec4899;
+    --industry-gradient-end: #f43f5e;
+  }
+  
+  .theme-fitness {
+    --industry-primary: #ef4444;
+    --industry-primary-light: #f87171;
+    --industry-primary-dark: #dc2626;
+    --industry-gradient-start: #ef4444;
+    --industry-gradient-end: #f97316;
+  }
+  
+  .theme-hospitality {
+    --industry-primary: #14b8a6;
+    --industry-primary-light: #2dd4bf;
+    --industry-primary-dark: #0d9488;
+    --industry-gradient-start: #14b8a6;
+    --industry-gradient-end: #06b6d4;
+  }
+}
+
+/* Utility classes for industry theming */
+@layer utilities {
+  .bg-industry {
+    background-color: var(--industry-primary);
+  }
+  
+  .bg-industry-gradient {
+    background: linear-gradient(135deg, var(--industry-gradient-start), var(--industry-gradient-end));
+  }
+  
+  .text-industry {
+    color: var(--industry-primary);
+  }
+  
+  .border-industry {
+    border-color: var(--industry-primary);
+  }
+  
+  .ring-industry {
+    --tw-ring-color: var(--industry-primary);
+  }
+  
+  .shadow-industry {
+    box-shadow: 0 4px 14px 0 color-mix(in srgb, var(--industry-primary) 25%, transparent);
+  }
+  
+  .hover\:bg-industry-light:hover {
+    background-color: var(--industry-primary-light);
   }
 }
 

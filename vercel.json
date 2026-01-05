@@ -1,0 +1,9 @@
+{
+  "buildCommand": "cd moon-crm && npm install && npm run build",
+  "outputDirectory": "moon-crm/dist",
+  "installCommand": "npm install",
+  "framework": null,
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
