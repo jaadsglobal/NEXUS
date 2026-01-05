@@ -37,7 +37,8 @@ export function useIndustryTheme(industry: IndustryType | null) {
         legal: '#6366f1',
         services: '#ec4899',
         fitness: '#ef4444',
-        hospitality: '#14b8a6'
+        hospitality: '#14b8a6',
+        marketing_agency: '#f97316'
       }
       metaThemeColor.setAttribute('content', colors[industry])
     }
@@ -105,6 +106,12 @@ export function useIndustryColors(industry: IndustryType | null) {
       primaryLight: '#2dd4bf',
       primaryDark: '#0d9488',
       gradient: 'linear-gradient(135deg, #14b8a6, #06b6d4)'
+    },
+    marketing_agency: {
+      primary: '#f97316',
+      primaryLight: '#fb923c',
+      primaryDark: '#ea580c',
+      gradient: 'linear-gradient(135deg, #f97316, #ef4444)'
     }
   }
 

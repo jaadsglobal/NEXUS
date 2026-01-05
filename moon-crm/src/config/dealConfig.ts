@@ -19,6 +19,7 @@ export interface DealField {
   required?: boolean
   showInTable?: boolean
   showInForm?: boolean
+  placeholder?: string
 }
 
 export interface IndustryDealConfig {
@@ -40,6 +41,7 @@ const STAGE_COLORS = {
   teal: 'bg-teal-100 text-teal-700 border-teal-200',
   pink: 'bg-pink-100 text-pink-700 border-pink-200',
   indigo: 'bg-indigo-100 text-indigo-700 border-indigo-200',
+  orange: 'bg-orange-100 text-orange-700 border-orange-200',
 }
 
 export const DEAL_CONFIG: Record<IndustryType, IndustryDealConfig> = {
@@ -228,6 +230,64 @@ export const DEAL_CONFIG: Record<IndustryType, IndustryDealConfig> = {
     valueLabel: 'Valor de Reservación',
     hasProduct: true,
     productLabel: 'Mesa/Habitación',
+  },
+
+  // =====================================================
+  // AGENCIA DE MARKETING - Campañas y Retainers
+  // =====================================================
+  marketing_agency: {
+    stages: [
+      { value: 'proposal', label: 'Propuesta', color: STAGE_COLORS.gray, probability: 20 },
+      { value: 'negotiation', label: 'Negociación', color: STAGE_COLORS.blue, probability: 40 },
+      { value: 'contract_sent', label: 'Contrato Enviado', color: STAGE_COLORS.purple, probability: 60 },
+      { value: 'contract_signed', label: 'Contrato Firmado', color: STAGE_COLORS.teal, probability: 80 },
+      { value: 'onboarding', label: 'Onboarding', color: STAGE_COLORS.amber, probability: 90 },
+      { value: 'active', label: 'Activo', color: STAGE_COLORS.green, probability: 100 },
+      { value: 'paused', label: 'Pausado', color: STAGE_COLORS.orange, probability: 50 },
+      { value: 'churned', label: 'Churn', color: STAGE_COLORS.red, probability: 0 },
+    ],
+    fields: [
+      { name: 'contract_type', label: 'Tipo de Contrato', type: 'select', required: true, showInForm: true, showInTable: true, options: [
+        { value: 'retainer', label: 'Retainer Mensual' },
+        { value: 'project', label: 'Proyecto Único' },
+        { value: 'performance', label: 'Performance (% de Ad Spend)' },
+        { value: 'hybrid', label: 'Híbrido (Retainer + Performance)' },
+      ]},
+      { name: 'monthly_retainer', label: 'Retainer Mensual (USD)', type: 'number', required: true, showInForm: true, showInTable: true },
+      { name: 'ad_spend_budget', label: 'Budget Ad Spend Mensual', type: 'number', showInForm: true, showInTable: true },
+      { name: 'contract_length', label: 'Duración del Contrato', type: 'select', showInForm: true, options: [
+        { value: '3_months', label: '3 meses' },
+        { value: '6_months', label: '6 meses' },
+        { value: '12_months', label: '12 meses' },
+        { value: 'ongoing', label: 'Ongoing (mes a mes)' },
+      ]},
+      { name: 'start_date', label: 'Fecha de Inicio', type: 'date', showInForm: true, showInTable: true },
+      { name: 'services_included', label: 'Servicios Incluidos', type: 'textarea', showInForm: true, placeholder: 'SEO, PPC, Social Media...' },
+      { name: 'kpis', label: 'KPIs Acordados', type: 'textarea', showInForm: true, placeholder: 'Leads, ROAS, Rankings...' },
+      { name: 'account_manager', label: 'Account Manager', type: 'text', showInForm: true, showInTable: true },
+      { name: 'client_portal_access', label: 'Acceso a Portal', type: 'select', showInForm: true, options: [
+        { value: 'yes', label: 'Sí' },
+        { value: 'no', label: 'No' },
+      ]},
+      { name: 'reporting_frequency', label: 'Frecuencia de Reportes', type: 'select', showInForm: true, options: [
+        { value: 'weekly', label: 'Semanal' },
+        { value: 'biweekly', label: 'Quincenal' },
+        { value: 'monthly', label: 'Mensual' },
+        { value: 'quarterly', label: 'Trimestral' },
+      ]},
+      { name: 'ltv_projection', label: 'LTV Proyectado', type: 'number', showInForm: true },
+      { name: 'churn_risk', label: 'Riesgo de Churn', type: 'select', showInForm: true, showInTable: true, options: [
+        { value: 'low', label: '🟢 Bajo' },
+        { value: 'medium', label: '🟡 Medio' },
+        { value: 'high', label: '🔴 Alto' },
+      ]},
+      { name: 'renewal_date', label: 'Fecha de Renovación', type: 'date', showInForm: true },
+      { name: 'nps_score', label: 'NPS Score', type: 'number', showInForm: true, placeholder: '-100 a 100' },
+    ],
+    tableColumns: ['deal', 'stage', 'monthly_retainer', 'contract_type', 'ad_spend_budget', 'churn_risk'],
+    valueLabel: 'Retainer Mensual',
+    hasProduct: true,
+    productLabel: 'Paquete de Servicios',
   },
 }
 

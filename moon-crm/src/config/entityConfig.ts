@@ -11,6 +11,7 @@ export interface EntityField {
   required?: boolean
   showInCard?: boolean
   showInForm?: boolean
+  placeholder?: string
 }
 
 export interface EntityStatus {
@@ -29,7 +30,7 @@ export interface EntityConfig {
   // Terminología
   entityName: string
   entityNamePlural: string
-  icon: 'building' | 'book' | 'shopping-bag' | 'heart' | 'briefcase' | 'wrench' | 'dumbbell' | 'hotel'
+  icon: 'building' | 'book' | 'shopping-bag' | 'heart' | 'briefcase' | 'wrench' | 'dumbbell' | 'hotel' | 'rocket'
   
   // Tipos de entidad
   types: EntityType[]
@@ -357,6 +358,72 @@ export const ENTITY_CONFIG: Record<IndustryType, EntityConfig> = {
     hasPriceRange: true,
     capacityLabel: 'Capacidad',
     availabilityLabel: 'Disponibles',
+    hasCapacity: true,
+  },
+
+  // =====================================================
+  // AGENCIA DE MARKETING - Servicios y Paquetes
+  // =====================================================
+  marketing_agency: {
+    entityName: 'Servicio',
+    entityNamePlural: 'Servicios',
+    icon: 'rocket',
+    types: [
+      { value: 'seo', label: 'SEO', icon: 'search' },
+      { value: 'ppc', label: 'PPC / Paid Ads', icon: 'target' },
+      { value: 'social', label: 'Social Media', icon: 'share' },
+      { value: 'content', label: 'Content Marketing', icon: 'file-text' },
+      { value: 'email', label: 'Email Marketing', icon: 'mail' },
+      { value: 'branding', label: 'Branding', icon: 'palette' },
+      { value: 'web_dev', label: 'Desarrollo Web', icon: 'code' },
+      { value: 'automation', label: 'Marketing Automation', icon: 'zap' },
+      { value: 'analytics', label: 'Analytics & BI', icon: 'bar-chart' },
+      { value: 'strategy', label: 'Consultoría / Estrategia', icon: 'compass' },
+    ],
+    statuses: [
+      { value: 'available', label: 'Disponible', color: 'bg-success/10 text-success border-success/20' },
+      { value: 'limited', label: 'Capacidad Limitada', color: 'bg-warning/10 text-warning border-warning/20' },
+      { value: 'full', label: 'Sin Capacidad', color: 'bg-error/10 text-error border-error/20' },
+      { value: 'coming_soon', label: 'Próximamente', color: 'bg-info/10 text-info border-info/20' },
+      { value: 'deprecated', label: 'Descontinuado', color: 'bg-neutral-100 text-neutral-600 border-neutral-200' },
+    ],
+    fields: [
+      { name: 'service_category', label: 'Categoría', type: 'select', required: true, showInCard: true, showInForm: true, options: [
+        { value: 'acquisition', label: 'Adquisición (Paid)' },
+        { value: 'organic', label: 'Orgánico (SEO/Content)' },
+        { value: 'retention', label: 'Retención (Email/CRM)' },
+        { value: 'branding', label: 'Branding & Creatividad' },
+        { value: 'technical', label: 'Técnico (Web/Analytics)' },
+        { value: 'strategy', label: 'Estrategia' },
+      ]},
+      { name: 'deliverables', label: 'Entregables Incluidos', type: 'textarea', required: true, showInForm: true },
+      { name: 'time_estimate', label: 'Tiempo de Implementación', type: 'select', showInCard: true, showInForm: true, options: [
+        { value: '1_week', label: '1 semana' },
+        { value: '2_weeks', label: '2 semanas' },
+        { value: '1_month', label: '1 mes' },
+        { value: '2_3_months', label: '2-3 meses' },
+        { value: 'ongoing', label: 'Ongoing' },
+      ]},
+      { name: 'team_required', label: 'Equipo Necesario', type: 'text', showInCard: true, showInForm: true, placeholder: 'Ej: 1 Strategist, 1 Designer, 1 Developer' },
+      { name: 'tools_used', label: 'Herramientas Utilizadas', type: 'textarea', showInForm: true, placeholder: 'Google Ads, Meta Ads, Semrush, HubSpot...' },
+      { name: 'kpis_tracked', label: 'KPIs que Medimos', type: 'textarea', showInCard: true, showInForm: true, placeholder: 'ROAS, CPA, Rankings, Traffic...' },
+      { name: 'ideal_client', label: 'Cliente Ideal', type: 'textarea', showInForm: true, placeholder: '¿Para qué tipo de empresa es ideal este servicio?' },
+      { name: 'min_budget', label: 'Budget Mínimo Recomendado', type: 'number', showInCard: true, showInForm: true },
+      { name: 'margin_percentage', label: 'Margen (%)', type: 'number', showInForm: true },
+      { name: 'case_studies', label: 'Casos de Éxito', type: 'number', showInCard: true, showInForm: true, placeholder: 'Número de casos documentados' },
+      { name: 'avg_results', label: 'Resultados Promedio', type: 'text', showInCard: true, showInForm: true, placeholder: 'Ej: +150% ROAS, +80% Traffic' },
+      { name: 'automation_level', label: 'Nivel de Automatización', type: 'select', showInForm: true, options: [
+        { value: 'manual', label: 'Manual' },
+        { value: 'semi_automated', label: 'Semi-automatizado' },
+        { value: 'highly_automated', label: 'Altamente automatizado' },
+        { value: 'ai_powered', label: 'Potenciado por IA' },
+      ]},
+      { name: 'upsells', label: 'Servicios Complementarios', type: 'textarea', showInForm: true, placeholder: 'Servicios que se pueden ofrecer como upsell' },
+    ],
+    priceLabel: 'Tarifa Mensual',
+    hasPriceRange: true,
+    capacityLabel: 'Clientes Máx',
+    availabilityLabel: 'Espacios Disponibles',
     hasCapacity: true,
   },
 }

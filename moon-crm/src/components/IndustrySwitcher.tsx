@@ -15,7 +15,8 @@ import {
   ChevronDown,
   Check,
   Sparkles,
-  X
+  X,
+  Rocket
 } from 'lucide-react'
 
 const INDUSTRY_ICONS: Record<IndustryType, React.ElementType> = {
@@ -27,6 +28,7 @@ const INDUSTRY_ICONS: Record<IndustryType, React.ElementType> = {
   services: Briefcase,
   fitness: Dumbbell,
   hospitality: Hotel,
+  marketing_agency: Rocket,
 }
 
 interface IndustrySwitcherProps {

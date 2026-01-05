@@ -25,6 +25,7 @@ export type IndustryType =
   | 'services'
   | 'fitness'
   | 'hospitality'
+  | 'marketing_agency'
 
 export interface IndustryConfig {
   id: IndustryType

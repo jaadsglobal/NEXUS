@@ -16,7 +16,8 @@ import {
   Scale,
   Briefcase,
   Dumbbell,
-  Hotel
+  Hotel,
+  Rocket
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { IndustryType } from '@/types/database'
@@ -30,6 +31,7 @@ const INDUSTRY_ICONS: Record<IndustryType, React.ElementType> = {
   services: Briefcase,
   fitness: Dumbbell,
   hospitality: Hotel,
+  marketing_agency: Rocket,
 }
 
 const INDUSTRY_FEATURES: Record<IndustryType, string[]> = {
@@ -41,6 +43,7 @@ const INDUSTRY_FEATURES: Record<IndustryType, string[]> = {
   services: ['Pipeline de Proyectos', 'Seguimiento de Tiempo', 'Presupuestos y Facturas', 'Portal del Cliente'],
   fitness: ['Membresías', 'Reserva de Clases', 'Rutinas Personalizadas', 'Tracking de Progreso'],
   hospitality: ['Reservas en Tiempo Real', 'Gestión de Habitaciones', 'Check-in Digital', 'Reviews y Reputación'],
+  marketing_agency: ['Pipeline de Ventas B2B', 'Gestión de Retainers', 'ROI por Cliente', 'Reportes Automatizados'],
 }
 
 export function IndustrySelector() {

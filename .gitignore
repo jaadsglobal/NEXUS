@@ -114,3 +114,5 @@ public
 # Supabase
 .branches
 .temp
+.vercel
+.env*.local

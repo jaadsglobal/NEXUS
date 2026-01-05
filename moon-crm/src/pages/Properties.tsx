@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase'
 import { Property } from '@/types/database'
 import { useTenant } from '@/contexts/TenantContext'
 import { getEntityConfig, getEntityStatusColor } from '@/config/entityConfig'
-import { Building2, MapPin, DollarSign, Home, Plus, Edit2, Trash2, Package, BookOpen, Heart, Briefcase, Wrench, Dumbbell, Hotel, Tag, Clock, Users } from 'lucide-react'
+import { Building2, MapPin, DollarSign, Home, Plus, Edit2, Trash2, Package, BookOpen, Heart, Briefcase, Wrench, Dumbbell, Hotel, Tag, Clock, Users, Rocket } from 'lucide-react'
 import { Modal } from '@/components/ui/Modal'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
@@ -188,6 +188,7 @@ export function Properties() {
       wrench: Wrench,
       dumbbell: Dumbbell,
       hotel: Hotel,
+      rocket: Rocket,
     }
     return icons[entityConfig.icon] || Building2
   }

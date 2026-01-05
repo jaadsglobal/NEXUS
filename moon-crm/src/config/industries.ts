@@ -252,6 +252,38 @@ export const INDUSTRIES: Record<IndustryType, IndustryConfig> = {
     dashboardWidgets: ['reservations_today', 'guests', 'revenue', 'occupancy', 'reviews_avg'],
     features: ['online_reservations', 'table_management', 'reviews_integration', 'loyalty_program'],
   },
+
+  marketing_agency: {
+    id: 'marketing_agency',
+    name: 'Agencia de Marketing',
+    description: 'Gestiona clientes, campañas, retainers y ROI de cada proyecto',
+    icon: '🚀',
+    color: '#f97316',
+    gradient: 'from-orange-500 to-red-600',
+    modules: [
+      { id: 'dashboard', name: 'Dashboard', icon: 'LayoutDashboard', path: '/', enabled: true, order: 1 },
+      { id: 'clients', name: 'Clientes', icon: 'Building2', path: '/leads', enabled: true, order: 2 },
+      { id: 'campaigns', name: 'Campañas', icon: 'Megaphone', path: '/deals', enabled: true, order: 3 },
+      { id: 'services', name: 'Servicios', icon: 'Layers', path: '/properties', enabled: true, order: 4 },
+      { id: 'automations', name: 'Automatizaciones', icon: 'Zap', path: '/automations', enabled: true, order: 5 },
+      { id: 'analytics', name: 'Analytics', icon: 'TrendingUp', path: '/analytics', enabled: true, order: 6 },
+      { id: 'content', name: 'Contenido', icon: 'FileText', path: '/content', enabled: true, order: 7 },
+      { id: 'reports', name: 'Reportes ROI', icon: 'BarChart3', path: '/reports', enabled: true, order: 8 },
+    ],
+    terminology: {
+      lead: 'Prospecto',
+      leads: 'Prospectos',
+      deal: 'Campaña',
+      deals: 'Campañas',
+      property: 'Servicio',
+      properties: 'Servicios',
+      client: 'Cliente',
+      clients: 'Clientes',
+      pipeline: 'Pipeline de Ventas',
+    },
+    dashboardWidgets: ['mrr', 'active_campaigns', 'client_health', 'roi_average', 'tasks_pending'],
+    features: ['campaign_tracking', 'roi_calculator', 'client_portal', 'automated_reports', 'social_scheduler', 'lead_scoring', 'proposal_builder'],
+  },
 }
 
 // Helper para obtener la configuración de una industria
