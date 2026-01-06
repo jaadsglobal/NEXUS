@@ -2,10 +2,16 @@
 module.exports = {
 	darkMode: ['class'],
 	content: [
+		'./moon-crm/pages/**/*.{ts,tsx}',
+		'./moon-crm/components/**/*.{ts,tsx}',
+		'./moon-crm/app/**/*.{ts,tsx}',
+		'./moon-crm/src/**/*.{ts,tsx}',
+		'./moon-crm/index.html',
 		'./pages/**/*.{ts,tsx}',
 		'./components/**/*.{ts,tsx}',
 		'./app/**/*.{ts,tsx}',
 		'./src/**/*.{ts,tsx}',
+		'./index.html',
 	],
 	theme: {
 		container: {

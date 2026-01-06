@@ -5,9 +5,9 @@
   "type": "module",
   "description": "Nexus CRM - Sistema SaaS Multi-Industria",
   "scripts": {
-    "dev": "cd moon-crm && npm install && npm run dev",
-    "build": "cd moon-crm && npm install && npm run build",
-    "preview": "cd moon-crm && npm install && npm run preview"
+    "dev": "./node_modules/.bin/vite moon-crm",
+    "build": "./node_modules/.bin/vite build moon-crm",
+    "preview": "./node_modules/.bin/vite preview moon-crm"
   },
   "keywords": [
     "crm",
@@ -18,5 +18,8 @@
     "supabase"
   ],
   "author": "Nexus Team",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
 }
