@@ -9,7 +9,10 @@ import {
   Palette, 
   Mail,
   Sparkles,
-  Rocket
+  Rocket,
+  Smartphone,
+  Upload,
+  Contact
 } from 'lucide-react'
 import { useTenant } from '../contexts/TenantContext'
 import { INDUSTRY_LIST, getIndustryConfig } from '../config/industries'
@@ -45,6 +48,8 @@ export const OnboardingFlow: React.FC = () => {
   const { onboarding, updateOnboarding, setOnboardingStep, completeOnboarding } = useTenant()
   const [isLoading, setIsLoading] = useState(false)
   const [teamEmail, setTeamEmail] = useState('')
+  const [syncContactsStatus, setSyncContactsStatus] = useState<'idle' | 'requesting' | 'granted' | 'denied'>('idle')
+  const [importedContacts, setImportedContacts] = useState<number>(0)
 
   const currentStepIndex = STEPS.findIndex(s => s.id === onboarding.currentStep)
   const progress = ((currentStepIndex + 1) / STEPS.length) * 100
@@ -100,6 +105,75 @@ export const OnboardingFlow: React.FC = () => {
     updateOnboarding({ 
       teamEmails: onboarding.teamEmails?.filter(e => e !== email) 
     })
+  }
+
+  // Función para solicitar permisos de contactos (Contact Picker API)
+  const handleSyncContacts = async () => {
+    setSyncContactsStatus('requesting')
+    
+    try {
+      // Verificar si la API está disponible (solo en móviles con soporte)
+      if ('contacts' in navigator && 'ContactsManager' in window) {
+        const props = ['name', 'email', 'tel']
+        const opts = { multiple: true }
+        
+        // @ts-ignore - API experimental
+        const contacts = await navigator.contacts.select(props, opts)
+        
+        if (contacts && contacts.length > 0) {
+          setImportedContacts(contacts.length)
+          setSyncContactsStatus('granted')
+          
+          // Guardar contactos importados
+          const importedEmails = contacts
+            .filter((c: any) => c.email && c.email.length > 0)
+            .map((c: any) => c.email[0])
+          
+          updateOnboarding({ 
+            importedContacts: contacts.length,
+            teamEmails: [...(onboarding.teamEmails || []), ...importedEmails]
+          })
+        }
+      } else {
+        // Fallback: mostrar input de archivo para vCard
+        setSyncContactsStatus('denied')
+        // En desktop mostramos opción de subir archivo
+      }
+    } catch (error) {
+      console.error('Error syncing contacts:', error)
+      setSyncContactsStatus('denied')
+    }
+  }
+
+  // Función para importar contactos desde archivo
+  const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const content = event.target?.result as string
+      // Parsear CSV o vCard básico
+      const lines = content.split('\n')
+      const emails: string[] = []
+      
+      lines.forEach(line => {
+        // Buscar emails en el contenido
+        const emailMatch = line.match(/[\w.-]+@[\w.-]+\.\w+/)
+        if (emailMatch) {
+          emails.push(emailMatch[0])
+        }
+      })
+
+      if (emails.length > 0) {
+        setImportedContacts(emails.length)
+        setSyncContactsStatus('granted')
+        updateOnboarding({ 
+          teamEmails: [...(onboarding.teamEmails || []), ...emails.slice(0, 10)]
+        })
+      }
+    }
+    reader.readAsText(file)
   }
 
   const selectedIndustryConfig = onboarding.industry 
@@ -417,15 +491,87 @@ export const OnboardingFlow: React.FC = () => {
                           key={email}
                           className="flex items-center justify-between p-3 bg-white/5 rounded-lg"
                         >
-                          <span className="text-white">{email}</span>
+                          <span className="text-white text-sm truncate">{email}</span>
                           <button
                             onClick={() => removeTeamEmail(email)}
-                            className="text-white/50 hover:text-red-400"
+                            className="text-white/50 hover:text-red-400 ml-2"
                           >
                             ×
                           </button>
                         </div>
                       ))}
+                    </div>
+
+                    {/* Sincronizar Contactos - Sección Opcional */}
+                    <div className="mt-6 p-4 bg-white/5 rounded-xl border border-white/10">
+                      <div className="flex items-center gap-3 mb-3">
+                        <Smartphone className="w-5 h-5 text-purple-400" />
+                        <h4 className="text-white font-medium">Importar contactos</h4>
+                        <span className="text-xs text-white/40 bg-white/10 px-2 py-0.5 rounded-full">
+                          Opcional
+                        </span>
+                      </div>
+                      <p className="text-white/50 text-sm mb-4">
+                        Importa contactos desde tu dispositivo o un archivo CSV
+                      </p>
+                      
+                      {syncContactsStatus === 'idle' && (
+                        <div className="flex flex-col sm:flex-row gap-2">
+                          <button
+                            onClick={handleSyncContacts}
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 rounded-lg transition-colors text-sm"
+                          >
+                            <Contact className="w-4 h-4" />
+                            <span className="hidden sm:inline">Desde dispositivo</span>
+                            <span className="sm:hidden">Dispositivo</span>
+                          </button>
+                          <label className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white/70 rounded-lg transition-colors cursor-pointer text-sm">
+                            <Upload className="w-4 h-4" />
+                            <span className="hidden sm:inline">Subir archivo</span>
+                            <span className="sm:hidden">Archivo</span>
+                            <input
+                              type="file"
+                              accept=".csv,.vcf,.txt"
+                              onChange={handleFileImport}
+                              className="hidden"
+                            />
+                          </label>
+                        </div>
+                      )}
+                      
+                      {syncContactsStatus === 'requesting' && (
+                        <div className="flex items-center justify-center gap-2 py-3 text-white/60">
+                          <div className="w-4 h-4 border-2 border-purple-500 border-t-transparent rounded-full animate-spin" />
+                          <span className="text-sm">Solicitando permisos...</span>
+                        </div>
+                      )}
+                      
+                      {syncContactsStatus === 'granted' && importedContacts > 0 && (
+                        <div className="flex items-center gap-2 py-2 text-green-400">
+                          <Check className="w-5 h-5" />
+                          <span className="text-sm">
+                            ¡{importedContacts} contactos importados!
+                          </span>
+                        </div>
+                      )}
+                      
+                      {syncContactsStatus === 'denied' && (
+                        <div className="text-center py-2">
+                          <p className="text-white/50 text-sm mb-2">
+                            API de contactos no disponible en este navegador
+                          </p>
+                          <label className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white/70 rounded-lg transition-colors cursor-pointer text-sm">
+                            <Upload className="w-4 h-4" />
+                            Subir archivo CSV/vCard
+                            <input
+                              type="file"
+                              accept=".csv,.vcf,.txt"
+                              onChange={handleFileImport}
+                              className="hidden"
+                            />
+                          </label>
+                        </div>
+                      )}
                     </div>
 
                     {/* Summary */}

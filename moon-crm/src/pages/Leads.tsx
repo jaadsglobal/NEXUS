@@ -301,12 +301,12 @@ export function Leads() {
 
   return (
     <div className="space-y-6">
-      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between">
+      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-neutral-900">{terminology.leads}</h1>
-          <p className="text-neutral-600 mt-1">Gestiona tu pipeline de {terminology.leads.toLowerCase()}</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-neutral-900">{terminology.leads}</h1>
+          <p className="text-neutral-600 mt-1 text-sm sm:text-base">Gestiona tu pipeline de {terminology.leads.toLowerCase()}</p>
         </div>
-        <Button onClick={() => handleOpenModal()}>
+        <Button onClick={() => handleOpenModal()} className="w-full sm:w-auto">
           <Plus className="w-5 h-5" />
           Nuevo {terminology.lead}
         </Button>

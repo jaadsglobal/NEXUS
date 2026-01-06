@@ -74,6 +74,7 @@ export interface OnboardingState {
   goals?: string[]
   brandColor?: string
   teamEmails?: string[]
+  importedContacts?: number
   completed: boolean
 }
 

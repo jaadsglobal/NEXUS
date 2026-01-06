@@ -124,6 +124,9 @@ export function Settings() {
     }
   }, [tenant])
 
+  // Detectar si estamos en modo demo (tenant.id empieza con "demo-")
+  const isDemoMode = tenant?.id?.startsWith('demo-') || false
+
   const handleSave = async () => {
     if (!tenant?.id) return
 
@@ -152,8 +155,41 @@ export function Settings() {
         provider: formData.ai_provider,
         default_model: formData.ai_default_model,
         enabled: !!formData.ai_api_key,
+        api_key: formData.ai_api_key, // En modo demo, guardamos aquí
       }
 
+      // MODO DEMO: Guardar en localStorage
+      if (isDemoMode) {
+        const updatedTenant = {
+          ...tenant,
+          name: formData.name,
+          slug: formData.subdomain,
+          domains: formData.custom_domain ? [formData.custom_domain] : [],
+          branding: {
+            ...tenant.branding,
+            logo: formData.logo_url,
+            primaryColor: formData.primary_color,
+            favicon: formData.favicon_url,
+          },
+          settings: {
+            ...tenant.settings,
+            timezone: formData.timezone,
+            locale: formData.language,
+          },
+          billing_info: billingInfo,
+          ai_settings: aiSettings,
+          updated_at: new Date().toISOString(),
+        }
+
+        // Guardar en localStorage
+        localStorage.setItem('nexus_tenant', JSON.stringify(updatedTenant))
+        
+        setSaved(true)
+        setTimeout(() => setSaved(false), 3000)
+        return
+      }
+
+      // MODO PRODUCCIÓN: Guardar en Supabase
       const { error } = await supabase
         .from('tenants')
         .update({
@@ -187,7 +223,7 @@ export function Settings() {
             tenant_id: tenant.id,
             credential_type: 'ai_provider',
             provider_id: formData.ai_provider,
-            encrypted_key: formData.ai_api_key, // En producción usar pgcrypto
+            encrypted_key: formData.ai_api_key,
             is_active: true,
             updated_at: new Date().toISOString(),
           }, {
@@ -196,7 +232,6 @@ export function Settings() {
         
         if (credError) {
           console.warn('Error saving AI credentials:', credError)
-          // No bloquear el guardado por este error
         }
       }
 
@@ -291,19 +326,19 @@ export function Settings() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-primary/10 rounded-lg">
             <SettingsIcon className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-semibold text-foreground">Configuración</h1>
-            <p className="text-sm text-muted-foreground">
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground">Configuración</h1>
+            <p className="text-sm text-muted-foreground hidden sm:block">
               Personaliza tu CRM y configura tu cuenta
             </p>
           </div>
         </div>
-        <Button onClick={handleSave} disabled={loading}>
+        <Button onClick={handleSave} disabled={loading} className="w-full sm:w-auto">
           {loading ? (
             <RefreshCw className="h-4 w-4 animate-spin mr-2" />
           ) : saved ? (
@@ -311,37 +346,37 @@ export function Settings() {
           ) : (
             <Save className="h-4 w-4 mr-2" />
           )}
-          {saved ? 'Guardado' : 'Guardar cambios'}
+          {saved ? 'Guardado' : 'Guardar'}
         </Button>
       </div>
 
-      <div className="flex gap-6">
-        {/* Sidebar Tabs */}
-        <div className="w-64 space-y-1">
+      <div className="flex flex-col lg:flex-row gap-6">
+        {/* Sidebar Tabs - Horizontal en móvil, vertical en desktop */}
+        <div className="w-full lg:w-64 flex lg:flex-col gap-1 overflow-x-auto pb-2 lg:pb-0">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors ${
+              className={`flex-shrink-0 flex items-center gap-2 lg:gap-3 px-3 lg:px-4 py-2 lg:py-3 rounded-lg text-left transition-colors whitespace-nowrap ${
                 activeTab === tab.id
                   ? 'bg-primary text-primary-foreground'
                   : 'text-foreground hover:bg-muted'
               }`}
             >
-              <tab.icon className="h-5 w-5" />
-              {tab.label}
+              <tab.icon className="h-4 w-4 lg:h-5 lg:w-5" />
+              <span className="text-sm lg:text-base">{tab.label}</span>
             </button>
           ))}
         </div>
 
         {/* Content */}
-        <div className="flex-1 bg-card border border-border rounded-xl p-6">
+        <div className="flex-1 bg-card border border-border rounded-xl p-4 lg:p-6">
           {/* General Tab */}
           {activeTab === 'general' && (
             <div className="space-y-6">
               <div>
                 <h2 className="text-lg font-medium text-foreground mb-4">Información General</h2>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-foreground">Nombre del CRM</label>
                     <Input
@@ -684,7 +719,7 @@ export function Settings() {
                   Configuración según la normativa fiscal española. Obligatorio para facturación.
                 </p>
                 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-foreground">CIF/NIF *</label>
                     <Input
@@ -753,7 +788,7 @@ export function Settings() {
 
               <div>
                 <h3 className="text-md font-medium text-foreground mb-4">Configuración IVA</h3>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-foreground">Régimen de IVA *</label>
                     <Select
@@ -791,7 +826,7 @@ export function Settings() {
 
               <div>
                 <h3 className="text-md font-medium text-foreground mb-4">Datos Bancarios</h3>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-foreground">IBAN</label>
                     <Input
