@@ -130,6 +130,30 @@ export function Settings() {
     try {
       setLoading(true)
 
+      // Preparar datos de facturación
+      const billingInfo = {
+        cif_nif: formData.cif_nif,
+        razon_social: formData.razon_social,
+        domicilio_fiscal: formData.domicilio_fiscal,
+        codigo_postal: formData.codigo_postal,
+        ciudad: formData.ciudad,
+        provincia: formData.provincia,
+        pais: formData.pais,
+        iban: formData.iban,
+        swift_bic: formData.swift_bic,
+        regimen_iva: formData.regimen_iva,
+        actividad_economica: formData.actividad_economica,
+        epigrafe_iae: formData.epígrafe_iae,
+        verifactu_enabled: formData.verifactu_enabled,
+      }
+
+      // Preparar datos de IA
+      const aiSettings = {
+        provider: formData.ai_provider,
+        default_model: formData.ai_default_model,
+        enabled: !!formData.ai_api_key,
+      }
+
       const { error } = await supabase
         .from('tenants')
         .update({
@@ -147,17 +171,40 @@ export function Settings() {
             timezone: formData.timezone,
             locale: formData.language,
           },
+          billing_info: billingInfo,
+          ai_settings: aiSettings,
           updated_at: new Date().toISOString(),
         })
         .eq('id', tenant.id)
 
       if (error) throw error
 
+      // Si hay API key de IA, guardarla en credentials_vault
+      if (formData.ai_api_key) {
+        const { error: credError } = await supabase
+          .from('credentials_vault')
+          .upsert({
+            tenant_id: tenant.id,
+            credential_type: 'ai_provider',
+            provider_id: formData.ai_provider,
+            encrypted_key: formData.ai_api_key, // En producción usar pgcrypto
+            is_active: true,
+            updated_at: new Date().toISOString(),
+          }, {
+            onConflict: 'tenant_id,credential_type,provider_id'
+          })
+        
+        if (credError) {
+          console.warn('Error saving AI credentials:', credError)
+          // No bloquear el guardado por este error
+        }
+      }
+
       setSaved(true)
       setTimeout(() => setSaved(false), 3000)
     } catch (error) {
       console.error('Error saving settings:', error)
-      alert('Error al guardar la configuración')
+      alert('Error al guardar la configuración. Verifica que las tablas existan en Supabase.')
     } finally {
       setLoading(false)
     }
